@@ -6,22 +6,573 @@
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:image/png;base64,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" />
 <meta name="theme-color" content="#06203a" />
-<title>How Royalties Work — Oil, Gas &amp; Mineral Rights in Plain English</title>
-<meta name="description" content="Scroll down through the earth and see exactly where a royalty check comes from. Oil, gas, and mineral rights explained in plain English." />
+<title>How Oil &amp; Gas Royalties Work — Mineral Rights in Plain English</title>
+<meta name="description" content="What is an oil and gas royalty check, really? Mineral rights, pooling, division orders, and how royalty payments are calculated — in plain English, with short videos and a free calculator." />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<meta name="author" content="Thomas Frank" />
+<meta name="publisher" content="How Royalties Work" />
 <link rel="canonical" href="https://howroyaltieswork.com/" />
 <meta property="og:type" content="website" />
+<meta property="og:locale" content="en_US" />
 <meta property="og:site_name" content="How Royalties Work" />
-<meta property="og:title" content="How Royalties Work — Oil, Gas &amp; Mineral Rights in Plain English" />
-<meta property="og:description" content="Scroll down through the earth and see exactly where a royalty check comes from. Short videos, a build-a-check calculator, and plain-English answers — no jargon." />
+<meta property="og:title" content="How Oil &amp; Gas Royalties Work — Mineral Rights in Plain English" />
+<meta property="og:description" content="Scroll down through the earth and see exactly where a royalty check comes from. Short videos, plain-English lessons, a build-a-check calculator, and honest answers — no jargon." />
 <meta property="og:url" content="https://howroyaltieswork.com/" />
 <meta property="og:image" content="https://howroyaltieswork.com/assets/share.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="How Royalties Work — a pumpjack above layers of rock, with the words Oil, gas and mineral rights in plain English" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="How Royalties Work — Oil, Gas &amp; Mineral Rights in Plain English" />
-<meta name="twitter:description" content="Where does a royalty check actually come from? Scroll through the earth, watch the videos, and build a check yourself." />
+<meta name="twitter:title" content="How Oil &amp; Gas Royalties Work — Mineral Rights in Plain English" />
+<meta name="twitter:description" content="Where does a royalty check actually come from? Scroll through the earth, watch the videos, read the lessons, and build a check yourself." />
 <meta name="twitter:image" content="https://howroyaltieswork.com/assets/share.png" />
+<meta name="twitter:image:alt" content="How Royalties Work — a pumpjack above layers of rock, with the words Oil, gas and mineral rights in plain English" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"How Royalties Work","url":"https://howroyaltieswork.com/","description":"Oil, gas, and mineral rights explained in plain English, with short videos and an interactive royalty check calculator.","publisher":{"@type":"Person","name":"Thomas Frank","email":"thomas@petropeakinvest.com","telephone":"+1-303-917-8278"}}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://howroyaltieswork.com/#organization",
+   "name": "How Royalties Work",
+   "url": "https://howroyaltieswork.com/",
+   "logo": "https://howroyaltieswork.com/assets/logo.png",
+   "image": "https://howroyaltieswork.com/assets/share.png",
+   "description": "Plain-English education about oil and gas royalties, mineral rights, pooling, division orders, and royalty statements. Short videos, written lessons, and an interactive royalty check calculator.",
+   "email": "thomas@petropeakinvest.com",
+   "telephone": "+1-303-917-8278",
+   "founder": {
+    "@id": "https://howroyaltieswork.com/#thomas-frank"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "questions",
+    "name": "Thomas Frank",
+    "email": "thomas@petropeakinvest.com",
+    "telephone": "+1-303-917-8278",
+    "areaServed": "US",
+    "availableLanguage": "English"
+   },
+   "knowsAbout": [
+    "oil and gas royalties",
+    "mineral rights",
+    "surface rights",
+    "royalty checks",
+    "royalty statements",
+    "division orders",
+    "decimal interest",
+    "pooling",
+    "horizontal drilling",
+    "working interest",
+    "royalty interest",
+    "oil well decline",
+    "oil and gas leases",
+    "lease bonuses"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://howroyaltieswork.com/#thomas-frank",
+   "name": "Thomas Frank",
+   "url": "https://howroyaltieswork.com/#contact",
+   "email": "thomas@petropeakinvest.com",
+   "telephone": "+1-303-917-8278",
+   "description": "Colorado-based founder of How Royalties Work. Thomas works with PetroPeak and spends his days talking with mineral owners and people who are curious about how oil and gas money actually moves.",
+   "homeLocation": {
+    "@type": "Place",
+    "address": {
+     "@type": "PostalAddress",
+     "addressRegion": "CO",
+     "addressCountry": "US"
+    }
+   },
+   "affiliation": {
+    "@type": "Organization",
+    "name": "PetroPeak"
+   },
+   "knowsAbout": [
+    "oil and gas royalties",
+    "mineral rights",
+    "royalty statements",
+    "pooling",
+    "division orders"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://howroyaltieswork.com/#website",
+   "name": "How Royalties Work",
+   "url": "https://howroyaltieswork.com/",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://howroyaltieswork.com/#organization"
+   },
+   "description": "Oil, gas, and mineral rights explained in plain English, with short videos, written lessons, and an interactive royalty check calculator."
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://howroyaltieswork.com/#webpage",
+   "url": "https://howroyaltieswork.com/",
+   "isPartOf": {
+    "@id": "https://howroyaltieswork.com/#website"
+   },
+   "name": "How Oil & Gas Royalties Work — Mineral Rights in Plain English",
+   "description": "What is an oil and gas royalty check, really? Mineral rights, pooling, division orders, and how royalty payments are calculated — in plain English, with short videos and a free calculator.",
+   "inLanguage": "en-US",
+   "author": {
+    "@id": "https://howroyaltieswork.com/#thomas-frank"
+   },
+   "publisher": {
+    "@id": "https://howroyaltieswork.com/#organization"
+   },
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://howroyaltieswork.com/assets/share.png",
+    "width": 1200,
+    "height": 630
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Oil and gas royalties"
+    },
+    {
+     "@type": "Thing",
+     "name": "Mineral rights"
+    },
+    {
+     "@type": "Thing",
+     "name": "Royalty checks"
+    },
+    {
+     "@type": "Thing",
+     "name": "Pooling"
+    },
+    {
+     "@type": "Thing",
+     "name": "Division orders"
+    },
+    {
+     "@type": "Thing",
+     "name": "Horizontal drilling"
+    }
+   ],
+   "hasPart": [
+    {
+     "@id": "https://howroyaltieswork.com/#faq"
+    },
+    {
+     "@id": "https://howroyaltieswork.com/#video-1"
+    },
+    {
+     "@id": "https://howroyaltieswork.com/#calculator"
+    },
+    {
+     "@id": "https://howroyaltieswork.com/#blog"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://howroyaltieswork.com/#faq",
+   "isPartOf": {
+    "@id": "https://howroyaltieswork.com/#webpage"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is an oil and gas royalty check?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A royalty check is a mineral or royalty owner's percentage of the oil and gas a well actually sold in a given month. It isn't rent for the land and it isn't a dividend an oil company votes to pay — it's a share of sales, so it rises and falls with production and price, and it stops entirely if the well stops producing."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is a royalty payment calculated?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Multiply the well's production by the price it sold for, then multiply by your decimal share, then subtract production taxes and any post-production deductions your lease allows. For example, a well that sells 1,500 barrels at $72 a barrel grosses $108,000; a 12.5% royalty on 25% of the pooled unit is a 3.125% decimal, so the check starts at $3,375 before deductions. The calculator above lets you move each of those numbers yourself."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What are mineral rights?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Mineral rights are the ownership of the oil, gas, and other minerals beneath a piece of land, and they can belong to someone completely different from whoever owns the surface. When the two are split, that's a severed mineral estate — a previous owner may have kept or sold the minerals decades ago, which is why mineral ownership is worth checking before you buy rural land."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What's the difference between a royalty interest and a working interest?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A royalty interest is a share of a well's sales with no share of the drilling or operating bills, so the royalty owner simply gets a check when the well produces. A working interest is the operator's side of the deal: working-interest owners fund the drilling, pay monthly operating costs, and keep the biggest share of the revenue in exchange for taking that risk."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is a pooled unit?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A pooled unit combines several owners' minerals into one drilling unit, because a modern horizontal lateral can run a mile or more under several neighbors' land. Everyone whose minerals are in the unit shares the well's production in proportion to their acreage, even if the wellhead itself sits on somebody else's field."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is a division order, and should I sign it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A division order is the operator’s paperwork confirming your decimal share so they know how to split the money. It should match your lease and your ownership — it isn’t supposed to change your deal. Read it before you sign, compare the decimal to what you expect, and if something looks off, ask the operator (or your own attorney) before returning it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why did my check get smaller?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually one of three reasons: the well produced less, because every well declines and young wells decline fastest; the price of oil or gas fell; or the well was shut in for part of the month for repairs or weather. Compare this month’s statement to last month’s, line by line — the anatomy above tells you which line moved."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I ever pay for drilling or repairs?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not as a royalty owner. Drilling and operating bills belong to the working-interest owners. Your share comes off the top of sales, though taxes and lease-permitted post-production deductions can still shrink the check. That trade — a smaller slice, but no operating bills — is the heart of Stop 4 above."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What’s the difference between a lease bonus and a royalty?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A bonus is one-time money paid up front for signing a lease, often quoted per acre. A royalty is your ongoing percentage of everything the well sells, for as long as it produces. A big bonus with a small royalty can easily be the worse deal over time, which is why both numbers deserve attention."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "I inherited minerals. What do I do first?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Find the paperwork: the deed or probate documents that show the minerals, any existing leases, and any division orders or old statements. Then make sure the operator and the county records know you’re the owner now, so checks and notices reach you. An estate or oil-and-gas attorney in the state where the minerals sit can make this much simpler."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "A well was drilled near me, but not on my land. Do I get paid?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Maybe. Modern horizontal wells are usually pooled into a unit that covers several owners’ minerals, and everyone in the unit shares by acreage — even if the wellhead sits on a neighbor’s field. If your minerals aren’t in the unit, that well doesn’t pay you. The operator or your state’s oil and gas commission can show you the unit map."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "VideoObject",
+   "@id": "https://howroyaltieswork.com/#video-1",
+   "name": "What Is a Royalty Check, Really?",
+   "description": "A royalty check isn't rent. It isn't a dividend. So what is it? Video 1 of the How Royalties Work series explains an oil and gas royalty check in plain English: a percentage of what the well actually sold, with no drilling or operating bills for the royalty owner.",
+   "thumbnailUrl": [
+    "https://howroyaltieswork.com/assets/share.png"
+   ],
+   "uploadDate": "2026-12-18",
+   "contentUrl": "https://facebook.com/reel/1826045525329369/",
+   "embedUrl": "https://facebook.com/reel/1826045525329369/",
+   "inLanguage": "en-US",
+   "isFamilyFriendly": true,
+   "publisher": {
+    "@id": "https://howroyaltieswork.com/#organization"
+   },
+   "creator": {
+    "@id": "https://howroyaltieswork.com/#thomas-frank"
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Oil and gas royalty checks"
+    },
+    {
+     "@type": "Thing",
+     "name": "Mineral rights"
+    }
+   ]
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://howroyaltieswork.com/#calculator",
+   "name": "Royalty Check Calculator — Build a Check",
+   "url": "https://howroyaltieswork.com/#calc",
+   "applicationCategory": "EducationalApplication",
+   "operatingSystem": "Any web browser",
+   "browserRequirements": "Requires JavaScript",
+   "inLanguage": "en-US",
+   "description": "A free teaching calculator that shows how an oil royalty payment is calculated from monthly production, price per barrel, royalty rate, and your share of the pooled unit, with an optional first-year decline chart. Round numbers for learning, not a forecast.",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "author": {
+    "@id": "https://howroyaltieswork.com/#thomas-frank"
+   }
+  },
+  {
+   "@type": "Blog",
+   "@id": "https://howroyaltieswork.com/#blog",
+   "name": "How Royalties Work Blog",
+   "url": "https://howroyaltieswork.com/#blog",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://howroyaltieswork.com/#organization"
+   },
+   "author": {
+    "@id": "https://howroyaltieswork.com/#thomas-frank"
+   },
+   "description": "Plain-English written lessons on oil and gas royalties, mineral rights, pooling, division orders, lease bonuses, and royalty statements.",
+   "blogPost": [
+    {
+     "@type": "BlogPosting",
+     "headline": "What Is a Royalty Check, Really?",
+     "name": "What Is a Royalty Check, Really?",
+     "description": "A royalty check is your percentage of the oil and gas a well actually sold — not rent and not a dividend — and this lesson follows one check from the reservoir to the mailbox.",
+     "url": "https://howroyaltieswork.com/blog/what-is-a-royalty-check.html",
+     "mainEntityOfPage": "https://howroyaltieswork.com/blog/what-is-a-royalty-check.html",
+     "articleSection": "The basics",
+     "inLanguage": "en-US",
+     "author": {
+      "@id": "https://howroyaltieswork.com/#thomas-frank"
+     },
+     "publisher": {
+      "@id": "https://howroyaltieswork.com/#organization"
+     },
+     "image": "https://howroyaltieswork.com/assets/share.png"
+    },
+    {
+     "@type": "BlogPosting",
+     "headline": "Mineral Rights vs. Surface Rights",
+     "name": "Mineral Rights vs. Surface Rights",
+     "description": "Owning the land doesn't always mean owning what's under it, so here's how a severed mineral estate works and why it surprises so many rural land buyers.",
+     "url": "https://howroyaltieswork.com/blog/mineral-rights-vs-surface-rights.html",
+     "mainEntityOfPage": "https://howroyaltieswork.com/blog/mineral-rights-vs-surface-rights.html",
+     "articleSection": "Ownership",
+     "inLanguage": "en-US",
+     "author": {
+      "@id": "https://howroyaltieswork.com/#thomas-frank"
+     },
+     "publisher": {
+      "@id": "https://howroyaltieswork.com/#organization"
+     },
+     "image": "https://howroyaltieswork.com/assets/share.png"
+    },
+    {
+     "@type": "BlogPosting",
+     "headline": "Working Interest vs. Royalty Interest",
+     "name": "Working Interest vs. Royalty Interest",
+     "description": "Same well, two very different jobs: working-interest owners fund the drilling and pay the bills, while royalty owners are paid off the top of sales.",
+     "url": "https://howroyaltieswork.com/blog/working-interest-vs-royalty-interest.html",
+     "mainEntityOfPage": "https://howroyaltieswork.com/blog/working-interest-vs-royalty-interest.html",
+     "articleSection": "Ownership",
+     "inLanguage": "en-US",
+     "author": {
+      "@id": "https://howroyaltieswork.com/#thomas-frank"
+     },
+     "publisher": {
+      "@id": "https://howroyaltieswork.com/#organization"
+     },
+     "image": "https://howroyaltieswork.com/assets/share.png"
+    },
+    {
+     "@type": "BlogPosting",
+     "headline": "Why Oil Wells Decline",
+     "name": "Why Oil Wells Decline",
+     "description": "Every barrel that leaves takes a little reservoir pressure with it, which is why the first royalty check is usually the biggest one a well ever pays.",
+     "url": "https://howroyaltieswork.com/blog/why-oil-wells-decline.html",
+     "mainEntityOfPage": "https://howroyaltieswork.com/blog/why-oil-wells-decline.html",
+     "articleSection": "Production",
+     "inLanguage": "en-US",
+     "author": {
+      "@id": "https://howroyaltieswork.com/#thomas-frank"
+     },
+     "publisher": {
+      "@id": "https://howroyaltieswork.com/#organization"
+     },
+     "image": "https://howroyaltieswork.com/assets/share.png"
+    },
+    {
+     "@type": "BlogPosting",
+     "headline": "How Pooling Works: One Well, Several Neighbors",
+     "name": "How Pooling Works: One Well, Several Neighbors",
+     "description": "A horizontal lateral can run under several owners' minerals, so operators pool them into one unit and split the money by acreage — here's exactly how that split works.",
+     "url": "https://howroyaltieswork.com/blog/how-pooling-works.html",
+     "mainEntityOfPage": "https://howroyaltieswork.com/blog/how-pooling-works.html",
+     "articleSection": "Drilling",
+     "inLanguage": "en-US",
+     "author": {
+      "@id": "https://howroyaltieswork.com/#thomas-frank"
+     },
+     "publisher": {
+      "@id": "https://howroyaltieswork.com/#organization"
+     },
+     "image": "https://howroyaltieswork.com/assets/share.png"
+    },
+    {
+     "@type": "BlogPosting",
+     "headline": "Division Orders and Your Decimal Interest, Explained",
+     "name": "Division Orders and Your Decimal Interest, Explained",
+     "description": "That tiny decimal like 0.03125000 already combines your royalty rate, your acres, and the size of the unit, and this lesson shows where it comes from and how to check it.",
+     "url": "https://howroyaltieswork.com/blog/division-order-decimal-interest.html",
+     "mainEntityOfPage": "https://howroyaltieswork.com/blog/division-order-decimal-interest.html",
+     "articleSection": "Paperwork",
+     "inLanguage": "en-US",
+     "author": {
+      "@id": "https://howroyaltieswork.com/#thomas-frank"
+     },
+     "publisher": {
+      "@id": "https://howroyaltieswork.com/#organization"
+     },
+     "image": "https://howroyaltieswork.com/assets/share.png"
+    },
+    {
+     "@type": "BlogPosting",
+     "headline": "How to Read a Royalty Statement, Line by Line",
+     "name": "How to Read a Royalty Statement, Line by Line",
+     "description": "Production, price, gross value, your decimal, deductions — read a statement in that order and a changing check stops looking like a mystery number.",
+     "url": "https://howroyaltieswork.com/blog/how-to-read-a-royalty-statement.html",
+     "mainEntityOfPage": "https://howroyaltieswork.com/blog/how-to-read-a-royalty-statement.html",
+     "articleSection": "Paperwork",
+     "inLanguage": "en-US",
+     "author": {
+      "@id": "https://howroyaltieswork.com/#thomas-frank"
+     },
+     "publisher": {
+      "@id": "https://howroyaltieswork.com/#organization"
+     },
+     "image": "https://howroyaltieswork.com/assets/share.png"
+    },
+    {
+     "@type": "BlogPosting",
+     "headline": "Lease Bonuses vs. Royalty Rates: Which Number Matters More?",
+     "name": "Lease Bonuses vs. Royalty Rates: Which Number Matters More?",
+     "description": "A bonus is one-time money for signing while the royalty rate pays for as long as the well produces, which is why a big bonus with a small rate can easily be the worse deal.",
+     "url": "https://howroyaltieswork.com/blog/oil-and-gas-lease-bonus-and-royalty-rate.html",
+     "mainEntityOfPage": "https://howroyaltieswork.com/blog/oil-and-gas-lease-bonus-and-royalty-rate.html",
+     "articleSection": "Leasing",
+     "inLanguage": "en-US",
+     "author": {
+      "@id": "https://howroyaltieswork.com/#thomas-frank"
+     },
+     "publisher": {
+      "@id": "https://howroyaltieswork.com/#organization"
+     },
+     "image": "https://howroyaltieswork.com/assets/share.png"
+    },
+    {
+     "@type": "BlogPosting",
+     "headline": "Mineral Owner vs. Royalty Investor: What's the Difference?",
+     "name": "Mineral Owner vs. Royalty Investor: What's the Difference?",
+     "description": "Some people inherit minerals under family land and others buy royalty interests on purpose, and the rights, the paperwork, and the risks aren't quite the same.",
+     "url": "https://howroyaltieswork.com/blog/mineral-owner-vs-royalty-investor.html",
+     "mainEntityOfPage": "https://howroyaltieswork.com/blog/mineral-owner-vs-royalty-investor.html",
+     "articleSection": "Ownership",
+     "inLanguage": "en-US",
+     "author": {
+      "@id": "https://howroyaltieswork.com/#thomas-frank"
+     },
+     "publisher": {
+      "@id": "https://howroyaltieswork.com/#organization"
+     },
+     "image": "https://howroyaltieswork.com/assets/share.png"
+    },
+    {
+     "@type": "BlogPosting",
+     "headline": "Questions to Ask Before Buying Mineral Rights",
+     "name": "Questions to Ask Before Buying Mineral Rights",
+     "description": "A plain-English checklist — who owns what, is it leased, is anything producing, and what do the deductions look like — to work through before any money moves.",
+     "url": "https://howroyaltieswork.com/blog/questions-to-ask-before-buying-mineral-rights.html",
+     "mainEntityOfPage": "https://howroyaltieswork.com/blog/questions-to-ask-before-buying-mineral-rights.html",
+     "articleSection": "Due diligence",
+     "inLanguage": "en-US",
+     "author": {
+      "@id": "https://howroyaltieswork.com/#thomas-frank"
+     },
+     "publisher": {
+      "@id": "https://howroyaltieswork.com/#organization"
+     },
+     "image": "https://howroyaltieswork.com/assets/share.png"
+    }
+   ]
+  },
+  {
+   "@type": "ItemList",
+   "@id": "https://howroyaltieswork.com/#blog-list",
+   "name": "How Royalties Work blog articles",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "What Is a Royalty Check, Really?",
+     "url": "https://howroyaltieswork.com/blog/what-is-a-royalty-check.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Mineral Rights vs. Surface Rights",
+     "url": "https://howroyaltieswork.com/blog/mineral-rights-vs-surface-rights.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Working Interest vs. Royalty Interest",
+     "url": "https://howroyaltieswork.com/blog/working-interest-vs-royalty-interest.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Why Oil Wells Decline",
+     "url": "https://howroyaltieswork.com/blog/why-oil-wells-decline.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "name": "How Pooling Works: One Well, Several Neighbors",
+     "url": "https://howroyaltieswork.com/blog/how-pooling-works.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "name": "Division Orders and Your Decimal Interest, Explained",
+     "url": "https://howroyaltieswork.com/blog/division-order-decimal-interest.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 7,
+     "name": "How to Read a Royalty Statement, Line by Line",
+     "url": "https://howroyaltieswork.com/blog/how-to-read-a-royalty-statement.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 8,
+     "name": "Lease Bonuses vs. Royalty Rates: Which Number Matters More?",
+     "url": "https://howroyaltieswork.com/blog/oil-and-gas-lease-bonus-and-royalty-rate.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 9,
+     "name": "Mineral Owner vs. Royalty Investor: What's the Difference?",
+     "url": "https://howroyaltieswork.com/blog/mineral-owner-vs-royalty-investor.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 10,
+     "name": "Questions to Ask Before Buying Mineral Rights",
+     "url": "https://howroyaltieswork.com/blog/questions-to-ask-before-buying-mineral-rights.html"
+    }
+   ]
+  }
+ ]
+}
 </script>
 <style>
   :root{
@@ -356,7 +907,36 @@
     #depthread{writing-mode:vertical-rl;font-size:.72rem;min-width:0;letter-spacing:.1em}
     .contactcard.mail .big{font-size:1.02rem}
   }
+  /* ---------- short answer, lesson links, blog ---------- */
+  .shortanswer{max-width:38rem;margin-top:1.3rem;padding:1rem 1.15rem;border-radius:16px;
+    background:linear-gradient(165deg,rgba(5,24,43,.66),rgba(6,30,52,.46));
+    border:1px solid rgba(47,212,196,.38);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+    font-size:1rem;line-height:1.58}
+  .shortanswer b{color:var(--teal-bright)}
+  .lessonlink{font-size:.97rem;margin-top:1.1rem;color:var(--dim)}
+  .lessonlink a{color:var(--amber-bright);font-weight:800;text-decoration:none;border-bottom:2px solid rgba(245,166,35,.45)}
+  .lessonlink a:hover{border-bottom-color:var(--amber)}
+  .bloggrid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1.4rem 0 .4rem}
+  .post{display:flex;flex-direction:column;gap:.55rem;padding:1.2rem 1.25rem;border-radius:16px;
+    background:rgba(7,32,56,.52);border:1px solid rgba(143,197,230,.16);
+    transition:border-color .15s,transform .15s}
+  .post:hover{border-color:rgba(47,212,196,.55);transform:translateY(-2px)}
+  .post .cat{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.66rem;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--teal-bright);margin:0}
+  .post h3{font-size:1.14rem;line-height:1.3;margin:0;letter-spacing:-.01em}
+  .post h3 a{color:var(--ink);text-decoration:none}
+  .post h3 a:hover{color:var(--amber-bright)}
+  .post .sum{color:#cddcea;font-size:.97rem;line-height:1.58;margin:0}
+  .post .read{margin-top:auto;padding-top:.35rem}
+  .post .read a{color:var(--amber-bright);font-weight:800;font-size:.95rem;text-decoration:none;
+    border-bottom:2px solid rgba(245,166,35,.4)}
+  .post .read a:hover{border-bottom-color:var(--amber)}
+  @media (max-width:820px){
+    .bloggrid{grid-template-columns:1fr}
+    .shortanswer{font-size:.94rem;padding:.85rem 1rem;margin-top:1rem}
+  }
   @media (prefers-reduced-motion:reduce){
+    .post{transition:none}
     html{scroll-behavior:auto}
     .scrollcue .line{animation:none}
     .btn,.vid,.contactcard{transition:none}
@@ -396,11 +976,12 @@
 </nav>
 <main>
   <!-- HERO -->
-  <section id="hero" data-cam="hero" data-depthft="0">
+  <section id="hero" aria-label="Where does a royalty check actually come from?" data-cam="hero" data-depthft="0">
     <div class="wrap">
       <p class="tagline">How Royalties Work · Plain-English Energy Education</p>
       <h1>Where does a<br/>royalty check<br/><span class="amber">actually</span> come from?</h1>
       <p class="lede" style="margin-top:1.4rem">Not rent. Not a dividend. Scroll down — all the way down through the rock — and watch the whole machine work, from the oil trapped a mile underground to the check in the mailbox.</p>
+      <p class="shortanswer"><b>The short answer:</b> an oil and gas royalty check is your percentage of what a well actually sold — the production, times the price, times your decimal share, minus taxes and any deductions your lease allows. It isn't rent, and it isn't a dividend. No production means no check.</p>
       <div class="btnrow">
         <a class="btn amber" href="#layers">Start the descent ↓</a>
         <a class="btn ghost" href="https://facebook.com/reel/1826045525329369/" target="_blank" rel="noopener">▶ Watch Video 1</a>
@@ -408,64 +989,68 @@
       </div>
       <p class="herocontact">New here, or staring at a royalty statement you don’t understand? Call <a href="tel:+13039178278">303-917-8278</a> or email <a href="mailto:thomas@petropeakinvest.com?subject=Question%20about%20how%20royalties%20work&body=Hi%20Thomas%2C%0A%0AI%20was%20on%20How%20Royalties%20Work%20and%20I%20have%20a%20question%3A%0A%0A">thomas@petropeakinvest.com</a>. Education first, no pitch.</p>
       <nav class="jumpnav" aria-label="Jump to a lesson">
-        <a href="#layers">The rock</a><a href="#owners">Two owners</a><a href="#calc">Build a check</a><a href="#videos">Videos</a><a href="#questions">Questions</a><a href="#contact">Contact</a>
+        <a href="#layers">The rock</a><a href="#owners">Two owners</a><a href="#calc">Build a check</a><a href="#videos">Videos</a><a href="#blog">Blog</a><a href="#questions">Questions</a><a href="#contact">Contact</a>
       </nav>
       <div class="scrollcue"><span class="line"></span><span>Scroll to go underground</span></div>
     </div>
   </section>
 
   <!-- LAYERS -->
-  <section id="layers" data-cam="layers" data-depthft="2400">
+  <section id="layers" aria-labelledby="layers-h" data-cam="layers" data-depthft="2400">
     <div class="card">
       <p class="kicker">Stop 1 · The Layer Cake</p>
-      <h2>You can own the land and <span class="amber">not own</span> what's under it.</h2>
+      <h2 id="layers-h">You can own the land and <span class="amber">not own</span> what's under it.</h2>
       <p>Land comes in two layers that can belong to two different people. The top is the <span class="hl">surface</span> — grass, house, fence. Far below sit the <span class="hl">minerals</span> — the oil and gas. When they're split apart, that's a severed mineral estate, and it surprises a lot of rural land buyers.</p>
       <p>Tap a layer to see it light up in the cutaway:</p>
       <div class="chips" id="layerChips" role="group" aria-label="Rock layers"></div>
-      <p id="layerNote" aria-live="polite"></p>
+      <p id="layerNote" aria-live="polite"><b>The surface.</b> Grass, fences, houses, farms. Whoever owns this layer controls what happens on top — but that deed does not always include what is underneath.</p>
+      <p class="lessonlink">Go deeper: <a href="https://howroyaltieswork.com/blog/mineral-rights-vs-surface-rights.html">mineral rights vs. surface rights, and how a severed mineral estate works</a></p>
     </div>
   </section>
 
   <!-- RESERVOIR -->
-  <section id="reservoir" data-cam="reservoir" data-depthft="7500">
+  <section id="reservoir" aria-labelledby="reservoir-h" data-cam="reservoir" data-depthft="7500">
     <div class="card right">
       <p class="kicker">Stop 2 · ~7,500 Feet Down</p>
-      <h2>The oil isn't in a cave. It's in the <span class="teal">rock itself.</span></h2>
+      <h2 id="reservoir-h">The oil isn't in a cave. It's in the <span class="teal">rock itself.</span></h2>
       <p>Down here the reservoir rock is like a hard sponge — tiny pores between grains hold oil and gas under enormous pressure. The glowing amber you see drifting through the dark layer is that oil, slowly migrating toward the well.</p>
       <p>That pressure is the engine. It's why a new well can gush, and why every well eventually slows down: the pressure bleeds off a little with every barrel that leaves.</p>
+      <p class="lessonlink">Go deeper: <a href="https://howroyaltieswork.com/blog/why-oil-wells-decline.html">why oil wells decline, and why the first check is usually the biggest</a></p>
     </div>
   </section>
 
   <!-- DRILLING / POOLING -->
-  <section id="drilling" data-cam="drilling" data-depthft="5200">
+  <section id="drilling" aria-labelledby="drilling-h" data-cam="drilling" data-depthft="5200">
     <div class="card">
       <p class="kicker">Stop 3 · The Well</p>
-      <h2>Down, then sideways — <span class="amber">a mile</span> sideways.</h2>
+      <h2 id="drilling-h">Down, then sideways — <span class="amber">a mile</span> sideways.</h2>
       <p>Modern wells drill straight down, curve, and run horizontally through the reservoir. That sideways stretch — the <span class="hl">lateral</span> — can pass under several neighbors' land, so operators <span class="hl">pool</span> everyone's minerals into one unit and split the money by acreage.</p>
       <p>Your neighbor's land, your minerals, one well. Pooling is how everyone under the lateral still gets paid their fair slice.</p>
+      <p class="lessonlink">Go deeper: <a href="https://howroyaltieswork.com/blog/how-pooling-works.html">how pooling works when one well runs under several neighbors</a></p>
     </div>
   </section>
 
   <!-- OWNER TYPES -->
-  <section id="owners" data-cam="owners" data-depthft="900">
+  <section id="owners" aria-labelledby="owners-h" data-cam="owners" data-depthft="900">
     <div class="card right">
       <p class="kicker">Stop 4 · Two Kinds of Owners</p>
-      <h2>Same well. <span class="teal">Completely different jobs.</span></h2>
+      <h2 id="owners-h">Same well. <span class="teal">Completely different jobs.</span></h2>
       <p>Flip the switch and watch the monthly ledger change. One owner gets bills. The other just gets a check.</p>
       <div class="seg" role="group" aria-label="Owner type">
         <button id="segRoyalty" class="amberSeg" aria-pressed="true">Royalty owner</button>
         <button id="segWorking" aria-pressed="false">Working-interest owner</button>
       </div>
-      <ul class="ledger" id="ledger" aria-live="polite"></ul>
-      <p class="fine" id="ownerNote" style="margin-top:1rem"></p>
+      <ul class="ledger" id="ledger" aria-live="polite"><li><span>Share of oil &amp; gas sales</span><b class="pos">+ 12.5%</b></li><li><span>Drilling costs</span><b class="pos">Not your bill</b></li><li><span>Monthly operating costs</span><b class="pos">Not your bill</b></li><li><span>Taxes &amp; post-production deductions</span><b class="neg">May reduce the check</b></li><li><span>If the well comes up dry</span><b class="neg">No check; bought minerals can lose value</b></li></ul>
+      <p class="fine" id="ownerNote" style="margin-top:1rem">The royalty owner does not share the drilling or operating bills — their percentage comes off the top of sales. Smaller slice, far less day-to-day risk. Two honest caveats: taxes and lease-permitted post-production deductions can shrink the check, and if you bought the minerals, a dry or undrilled prospect can still lose you the purchase price.</p>
+      <p class="lessonlink">Go deeper: <a href="https://howroyaltieswork.com/blog/working-interest-vs-royalty-interest.html">working interest vs. royalty interest, side by side</a></p>
     </div>
   </section>
 
   <!-- CALCULATOR -->
-  <section id="calc" data-cam="calc" data-depthft="300">
+  <section id="calc" aria-labelledby="calc-h" data-cam="calc" data-depthft="300">
     <div class="card">
       <p class="kicker">Stop 5 · Build a Check</p>
-      <h2>Your slice of <span class="amber">every cup sold.</span></h2>
+      <h2 id="calc-h">Your slice of <span class="amber">every cup sold.</span></h2>
       <p style="max-width:44rem">Think of the well as a lemonade stand. The operator runs the stand and buys the lemons. A royalty owner owns a slice of every cup sold — say one cup in eight — without buying lemons or working the stand. Drag the sliders and build a check:</p>
       <div class="calcgrid">
         <div>
@@ -504,6 +1089,7 @@
           <div class="cups" id="cups" aria-hidden="true"></div>
           <p class="fine" id="cupNote" style="margin-top:.7rem"></p>
           <p class="fine">A teaching example with round numbers, not a promise. Real checks also reflect gas sales, taxes, and post-production costs where the lease allows them.</p>
+      <p class="lessonlink">Read the full lesson: <a href="https://howroyaltieswork.com/blog/what-is-a-royalty-check.html">what a royalty check really is, from reservoir to mailbox</a></p>
         </div>
       </div>
       <div class="ctastrip">
@@ -517,16 +1103,22 @@
   </section>
 
   <!-- QUIZ + VIDEOS + WEBINAR -->
-  <section id="quiz" data-cam="quiz" data-depthft="0" style="align-items:flex-start">
+  <section id="quiz" aria-labelledby="quiz-h" data-cam="quiz" data-depthft="0" style="align-items:flex-start">
     <div class="card" style="max-width:1060px;width:100%;margin:0 auto">
       <p class="kicker">Back at the Surface · Check Yourself</p>
-      <h2>Three questions. <span class="teal">No grades, just clarity.</span></h2>
+      <h2 id="quiz-h">Three questions. <span class="teal">No grades, just clarity.</span></h2>
       <div id="quizBox"></div>
       <p id="quizScore" aria-live="polite"></p>
 
       <h2 id="videos" style="margin-top:2.6rem;scroll-margin-top:1.5rem">The video series</h2>
       <p>Short, plain-English explainers — one idea at a time. This page is home base: every new video lands here as it comes out, so you never have to hunt for the next one.</p>
-      <div class="vids" id="vids"></div>
+      <div class="vids" id="vids">
+        <a class="vid" href="https://facebook.com/reel/1826045525329369/" target="_blank" rel="noopener"><span class="num">1</span><span><span class="t">What Is a Royalty Check, Really?</span><span class="h" style="display:block">A royalty check isn&#x27;t rent. It isn&#x27;t a dividend. So what is it?</span></span><span class="badge">▶ Watch now</span></a>
+        <a class="vid soon" href="mailto:thomas@petropeakinvest.com?subject=Tell%20me%20when%20Video%202%20comes%20out%3A%20Mineral%20Rights%20vs.%20Surface%20Rights&body=Hi%20Thomas%2C%0A%0APlease%20let%20me%20know%20when%20Video%202%20%28%22Mineral%20Rights%20vs.%20Surface%20Rights%22%29%20is%20out.%0A%0AThank%20you%2C%0A" aria-label="Video 2, Mineral Rights vs. Surface Rights, coming soon. Email Thomas to be notified."><span class="num">2</span><span><span class="t">Mineral Rights vs. Surface Rights</span><span class="h" style="display:block">You can own the land and not own what&#x27;s under it. Here&#x27;s how.</span></span><span class="badge notify">Coming soon · Get notified</span></a>
+        <a class="vid soon" href="mailto:thomas@petropeakinvest.com?subject=Tell%20me%20when%20Video%203%20comes%20out%3A%20Working%20Interest%20vs.%20Royalty%20Interest&body=Hi%20Thomas%2C%0A%0APlease%20let%20me%20know%20when%20Video%203%20%28%22Working%20Interest%20vs.%20Royalty%20Interest%22%29%20is%20out.%0A%0AThank%20you%2C%0A" aria-label="Video 3, Working Interest vs. Royalty Interest, coming soon. Email Thomas to be notified."><span class="num">3</span><span><span class="t">Working Interest vs. Royalty Interest</span><span class="h" style="display:block">Same well, two owners, completely different jobs. Which one are you?</span></span><span class="badge notify">Coming soon · Get notified</span></a>
+        <a class="vid soon" href="mailto:thomas@petropeakinvest.com?subject=Tell%20me%20when%20Video%204%20comes%20out%3A%20Why%20Every%20Well%20Declines&body=Hi%20Thomas%2C%0A%0APlease%20let%20me%20know%20when%20Video%204%20%28%22Why%20Every%20Well%20Declines%22%29%20is%20out.%0A%0AThank%20you%2C%0A" aria-label="Video 4, Why Every Well Declines, coming soon. Email Thomas to be notified."><span class="num">4</span><span><span class="t">Why Every Well Declines</span><span class="h" style="display:block">The first royalty check is usually the biggest one. Here’s why.</span></span><span class="badge notify">Coming soon · Get notified</span></a>
+        <a class="vid soon" href="mailto:thomas@petropeakinvest.com?subject=Tell%20me%20when%20Video%205%20comes%20out%3A%20How%20Pooling%20Works&body=Hi%20Thomas%2C%0A%0APlease%20let%20me%20know%20when%20Video%205%20%28%22How%20Pooling%20Works%22%29%20is%20out.%0A%0AThank%20you%2C%0A" aria-label="Video 5, How Pooling Works, coming soon. Email Thomas to be notified."><span class="num">5</span><span><span class="t">How Pooling Works</span><span class="h" style="display:block">Your neighbor&#x27;s land, your minerals, one well. Who gets paid?</span></span><span class="badge notify">Coming soon · Get notified</span></a>
+      </div>
       <div class="followbox">
         <p><b>Want the next one sent to you?</b> Send one email and Thomas will let you know when a new lesson drops. No newsletter machine, no spam — just a heads-up when there’s something new to watch.</p>
         <div class="btnrow">
@@ -535,15 +1127,21 @@
         </div>
       </div>
 
-      <div class="webinar" id="webinar"></div>
+      <div class="webinar" id="webinar">
+        <p class="when">FREE EDUCATIONAL WEBINAR · THURSDAY, JANUARY 21, 2027 · 12:00–1:00 PM MST</p>
+        <h2 style="margin-bottom:.6rem">What’s Really Under a Royalty Check</h2>
+        <p style="max-width:40rem">Join John Jordan for a driller’s guide to mineral investing — a real royalty statement taken apart line by line, in plain English, with time for your questions.</p>
+        <p class="fine" style="max-width:40rem">Can’t make that hour? The lessons and videos on this page cover the same ground at your pace, and you can always call Thomas with the question you would have asked live.</p>
+        <div class="btnrow"><a class="btn amber" href="https://us06web.zoom.us/meeting/register/SiZ03lm9S6ia7jNi-StiCg" target="_blank" rel="noopener">Save my seat →</a><a class="btn ghost" href="tel:+13039178278">☎ Ask Thomas instead</a></div>
+      </div>
     </div>
   </section>
 
   <!-- QUESTIONS, ABOUT, CONTACT -->
-  <section id="questions" data-cam="quiz" data-depthft="0" style="align-items:flex-start">
+  <section id="questions" aria-labelledby="statement-h" data-cam="quiz" data-depthft="0" style="align-items:flex-start">
     <div class="card" style="max-width:1060px;width:100%;margin:0 auto">
       <p class="kicker">Keep Learning · Real-World Paperwork</p>
-      <h2>How to read a <span class="amber">royalty statement.</span></h2>
+      <h2 id="statement-h">How to read a <span class="amber">royalty statement.</span></h2>
       <p style="max-width:44rem">Almost every statement, no matter who sends it, tells the same short story. Read it in this order and the check stops looking like a mystery number:</p>
       <div class="anatomy">
         <div class="row"><span class="term">1 · Production</span><span class="def">How much oil and gas the well actually sold that month — barrels of oil and thousand cubic feet of gas. No production means no check, full stop.</span></div>
@@ -554,8 +1152,20 @@
         <div class="row total"><span class="term">= Your check</span><span class="def">Gross value, times your decimal, minus deductions. When a check changes, one of those five lines changed — and now you know where to look.</span></div>
       </div>
 
+      <p class="lessonlink">Go deeper: <a href="https://howroyaltieswork.com/blog/how-to-read-a-royalty-statement.html">how to read a royalty statement line by line</a>, and <a href="https://howroyaltieswork.com/blog/division-order-decimal-interest.html">where your division order decimal comes from</a>.</p>
+
       <h2 style="margin-top:2.6rem">Questions people actually ask</h2>
       <div class="faq">
+        <details><summary>What is an oil and gas royalty check?</summary>
+          <p>A royalty check is a mineral or royalty owner&#x27;s percentage of the oil and gas a well actually sold in a given month. It isn&#x27;t rent for the land and it isn&#x27;t a dividend an oil company votes to pay — it&#x27;s a share of sales, so it rises and falls with production and price, and it stops entirely if the well stops producing.</p></details>
+        <details><summary>How is a royalty payment calculated?</summary>
+          <p>Multiply the well&#x27;s production by the price it sold for, then multiply by your decimal share, then subtract production taxes and any post-production deductions your lease allows. For example, a well that sells 1,500 barrels at $72 a barrel grosses $108,000; a 12.5% royalty on 25% of the pooled unit is a 3.125% decimal, so the check starts at $3,375 before deductions. The calculator above lets you move each of those numbers yourself.</p></details>
+        <details><summary>What are mineral rights?</summary>
+          <p>Mineral rights are the ownership of the oil, gas, and other minerals beneath a piece of land, and they can belong to someone completely different from whoever owns the surface. When the two are split, that&#x27;s a severed mineral estate — a previous owner may have kept or sold the minerals decades ago, which is why mineral ownership is worth checking before you buy rural land.</p></details>
+        <details><summary>What&#x27;s the difference between a royalty interest and a working interest?</summary>
+          <p>A royalty interest is a share of a well&#x27;s sales with no share of the drilling or operating bills, so the royalty owner simply gets a check when the well produces. A working interest is the operator&#x27;s side of the deal: working-interest owners fund the drilling, pay monthly operating costs, and keep the biggest share of the revenue in exchange for taking that risk.</p></details>
+        <details><summary>What is a pooled unit?</summary>
+          <p>A pooled unit combines several owners&#x27; minerals into one drilling unit, because a modern horizontal lateral can run a mile or more under several neighbors&#x27; land. Everyone whose minerals are in the unit shares the well&#x27;s production in proportion to their acreage, even if the wellhead itself sits on somebody else&#x27;s field.</p></details>
         <details><summary>What is a division order, and should I sign it?</summary>
           <p>A division order is the operator’s paperwork confirming your decimal share so they know how to split the money. It should match your lease and your ownership — it isn’t supposed to change your deal. Read it before you sign, compare the decimal to what you expect, and if something looks off, ask the operator (or your own attorney) before returning it.</p></details>
         <details><summary>Why did my check get smaller?</summary>
@@ -570,6 +1180,72 @@
           <p>Maybe. Modern horizontal wells are usually pooled into a unit that covers several owners’ minerals, and everyone in the unit shares by acreage — even if the wellhead sits on a neighbor’s field. If your minerals aren’t in the unit, that well doesn’t pay you. The operator or your state’s oil and gas commission can show you the unit map.</p></details>
       </div>
       <p class="fine">These are plain-English explanations, not legal or tax advice. Leases and state rules vary, so your own documents always win over anything on this page.</p>
+
+      <h2 id="blog" style="margin-top:2.8rem;scroll-margin-top:1.5rem">The blog: every lesson, <span class="amber">written down.</span></h2>
+      <p style="max-width:44rem">The descent above teaches the whole machine in one scroll. These plain-English articles take one piece at a time — mineral rights, pooling, division orders, lease bonuses, decline — so you can read the exact question you came here with, send it to a sibling who's settling an estate, or come back to it when a statement lands in the mail. New lessons join this list as they're written, and each video gets a written companion too.</p>
+      <div class="bloggrid">
+        <article class="post">
+          <p class="cat">The basics</p>
+          <h3><a href="https://howroyaltieswork.com/blog/what-is-a-royalty-check.html">What Is a Royalty Check, Really?</a></h3>
+          <p class="sum">A royalty check is your percentage of the oil and gas a well actually sold — not rent and not a dividend — and this lesson follows one check from the reservoir to the mailbox.</p>
+          <p class="read"><a href="https://howroyaltieswork.com/blog/what-is-a-royalty-check.html">Read what a royalty check really is →</a></p>
+        </article>
+        <article class="post">
+          <p class="cat">Ownership</p>
+          <h3><a href="https://howroyaltieswork.com/blog/mineral-rights-vs-surface-rights.html">Mineral Rights vs. Surface Rights</a></h3>
+          <p class="sum">Owning the land doesn&#x27;t always mean owning what&#x27;s under it, so here&#x27;s how a severed mineral estate works and why it surprises so many rural land buyers.</p>
+          <p class="read"><a href="https://howroyaltieswork.com/blog/mineral-rights-vs-surface-rights.html">Read how mineral and surface rights differ →</a></p>
+        </article>
+        <article class="post">
+          <p class="cat">Ownership</p>
+          <h3><a href="https://howroyaltieswork.com/blog/working-interest-vs-royalty-interest.html">Working Interest vs. Royalty Interest</a></h3>
+          <p class="sum">Same well, two very different jobs: working-interest owners fund the drilling and pay the bills, while royalty owners are paid off the top of sales.</p>
+          <p class="read"><a href="https://howroyaltieswork.com/blog/working-interest-vs-royalty-interest.html">Compare working and royalty interests →</a></p>
+        </article>
+        <article class="post">
+          <p class="cat">Production</p>
+          <h3><a href="https://howroyaltieswork.com/blog/why-oil-wells-decline.html">Why Oil Wells Decline</a></h3>
+          <p class="sum">Every barrel that leaves takes a little reservoir pressure with it, which is why the first royalty check is usually the biggest one a well ever pays.</p>
+          <p class="read"><a href="https://howroyaltieswork.com/blog/why-oil-wells-decline.html">Read why every oil well declines →</a></p>
+        </article>
+        <article class="post">
+          <p class="cat">Drilling</p>
+          <h3><a href="https://howroyaltieswork.com/blog/how-pooling-works.html">How Pooling Works: One Well, Several Neighbors</a></h3>
+          <p class="sum">A horizontal lateral can run under several owners&#x27; minerals, so operators pool them into one unit and split the money by acreage — here&#x27;s exactly how that split works.</p>
+          <p class="read"><a href="https://howroyaltieswork.com/blog/how-pooling-works.html">Read how pooling splits the money →</a></p>
+        </article>
+        <article class="post">
+          <p class="cat">Paperwork</p>
+          <h3><a href="https://howroyaltieswork.com/blog/division-order-decimal-interest.html">Division Orders and Your Decimal Interest, Explained</a></h3>
+          <p class="sum">That tiny decimal like 0.03125000 already combines your royalty rate, your acres, and the size of the unit, and this lesson shows where it comes from and how to check it.</p>
+          <p class="read"><a href="https://howroyaltieswork.com/blog/division-order-decimal-interest.html">Decode your division order decimal →</a></p>
+        </article>
+        <article class="post">
+          <p class="cat">Paperwork</p>
+          <h3><a href="https://howroyaltieswork.com/blog/how-to-read-a-royalty-statement.html">How to Read a Royalty Statement, Line by Line</a></h3>
+          <p class="sum">Production, price, gross value, your decimal, deductions — read a statement in that order and a changing check stops looking like a mystery number.</p>
+          <p class="read"><a href="https://howroyaltieswork.com/blog/how-to-read-a-royalty-statement.html">Walk through a royalty statement →</a></p>
+        </article>
+        <article class="post">
+          <p class="cat">Leasing</p>
+          <h3><a href="https://howroyaltieswork.com/blog/oil-and-gas-lease-bonus-and-royalty-rate.html">Lease Bonuses vs. Royalty Rates: Which Number Matters More?</a></h3>
+          <p class="sum">A bonus is one-time money for signing while the royalty rate pays for as long as the well produces, which is why a big bonus with a small rate can easily be the worse deal.</p>
+          <p class="read"><a href="https://howroyaltieswork.com/blog/oil-and-gas-lease-bonus-and-royalty-rate.html">Weigh the bonus against the royalty rate →</a></p>
+        </article>
+        <article class="post">
+          <p class="cat">Ownership</p>
+          <h3><a href="https://howroyaltieswork.com/blog/mineral-owner-vs-royalty-investor.html">Mineral Owner vs. Royalty Investor: What&#x27;s the Difference?</a></h3>
+          <p class="sum">Some people inherit minerals under family land and others buy royalty interests on purpose, and the rights, the paperwork, and the risks aren&#x27;t quite the same.</p>
+          <p class="read"><a href="https://howroyaltieswork.com/blog/mineral-owner-vs-royalty-investor.html">See how owners and investors differ →</a></p>
+        </article>
+        <article class="post">
+          <p class="cat">Due diligence</p>
+          <h3><a href="https://howroyaltieswork.com/blog/questions-to-ask-before-buying-mineral-rights.html">Questions to Ask Before Buying Mineral Rights</a></h3>
+          <p class="sum">A plain-English checklist — who owns what, is it leased, is anything producing, and what do the deductions look like — to work through before any money moves.</p>
+          <p class="read"><a href="https://howroyaltieswork.com/blog/questions-to-ask-before-buying-mineral-rights.html">Read the questions to ask first →</a></p>
+        </article>
+      </div>
+      <p class="fine">Every article follows the same rule as this page: education only, in plain English, with no fund terms, no promised returns, and no sales pitch. If there's a question you'd like answered in writing, <a href="mailto:thomas@petropeakinvest.com?subject=Blog%20idea%20for%20How%20Royalties%20Work&amp;body=Hi%20Thomas%2C%0A%0AHere%27s%20a%20question%20I%27d%20love%20to%20see%20answered%20in%20a%20blog%20post%3A%0A%0A" style="color:var(--amber-bright);font-weight:700;text-decoration:none">email Thomas the question</a> and it may become the next post.</p>
 
       <h2 style="margin-top:2.6rem">Who’s behind this?</h2>
       <div class="aboutgrid">
@@ -617,7 +1293,7 @@
 <footer>
   <div class="inner">
     <p style="font-weight:900;font-size:1.3rem;margin-bottom:.7rem">How Royalties Work</p>
-    <p class="footcontact"><a href="tel:+13039178278">☎ 303-917-8278</a><a href="mailto:thomas@petropeakinvest.com?subject=Question%20about%20how%20royalties%20work&body=Hi%20Thomas%2C%0A%0AI%20was%20on%20How%20Royalties%20Work%20and%20I%20have%20a%20question%3A%0A%0A">✉ thomas@petropeakinvest.com</a><a href="#videos">▶ Watch the videos</a><a href="#calc">Build a royalty check</a></p>
+    <p class="footcontact"><a href="tel:+13039178278">☎ 303-917-8278</a><a href="mailto:thomas@petropeakinvest.com?subject=Question%20about%20how%20royalties%20work&body=Hi%20Thomas%2C%0A%0AI%20was%20on%20How%20Royalties%20Work%20and%20I%20have%20a%20question%3A%0A%0A">✉ thomas@petropeakinvest.com</a><a href="#videos">▶ Watch the videos</a><a href="#calc">Build a royalty check</a><a href="#blog">Read the blog</a><a href="#questions">Common questions</a></p>
     <p class="fine" style="max-width:46rem">Oil, gas, and mineral rights in plain English. Everything here is education only — not investment, legal, or tax advice, and not an offer to buy or sell any security or mineral interest. Royalty income depends on production, prices, and the terms of each lease, and it can decline or stop. Talk to your own qualified advisors before making decisions about minerals or royalties.</p>
   </div>
 </footer>
@@ -789,9 +1465,11 @@ updateCalc();
 })();
 
 /* ============ VIDEO SERIES + WEBINAR + CONTACT ============
-   To publish a new video: paste its URL into `url` below (and add a
-   new object for a brand-new lesson). The card flips itself from
-   "Get notified" to "Watch now" — nothing else needs touching. */
+   The cards themselves live in the HTML above, because search and AI
+   crawlers often skip JavaScript. To publish a new video, edit its
+   card in #vids: point the link at the video, drop the "soon" class,
+   and change the badge to "Watch now". This list stays as a fallback
+   record of the series. */
 var CONTACT={phone:'303-917-8278',tel:'tel:+13039178278',email:'thomas@petropeakinvest.com'};
 var VIDEOS=[
  {n:1,title:'What Is a Royalty Check, Really?',hook:'A royalty check isn\u2019t rent. It isn\u2019t a dividend. So what is it?',url:'https://facebook.com/reel/1826045525329369/'},
@@ -802,6 +1480,7 @@ var VIDEOS=[
 ];
 (function(){
   var box=document.getElementById('vids');
+  if(box.children.length)return; /* cards ship in the HTML so search and AI crawlers can read them */
   VIDEOS.forEach(function(v){
     var a=document.createElement('a');
     a.className='vid'+(v.url?'':' soon');
