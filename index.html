@@ -806,6 +806,11 @@
 
   /* ---------- contact, questions, about ---------- */
   section details,section summary,section img{pointer-events:auto}
+  .mainnav{position:fixed;top:14px;left:14px;z-index:21;display:flex;gap:.35rem;flex-wrap:wrap;max-width:min(62vw,760px);background:rgba(4,26,44,.82);border:1px solid var(--panel-line);border-radius:999px;padding:.4rem;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .mainnav a{text-decoration:none;font-weight:800;font-size:.9rem;padding:.55rem .85rem;border-radius:999px;color:var(--ink);white-space:nowrap}
+  .mainnav a:hover,.mainnav a:focus{color:var(--teal-bright);background:rgba(47,212,196,.12)}
+  .mainnav a.toolkit{background:var(--amber);color:#231400}
+  @media (max-width:820px){.mainnav{top:10px;left:10px;right:10px;max-width:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.mainnav::-webkit-scrollbar{display:none}.mainnav a{font-size:.86rem;padding:.55rem .75rem}}
   .quickcontact{position:fixed;top:14px;right:14px;z-index:20;display:flex;gap:.45rem;
     background:rgba(4,26,44,.78);border:1px solid var(--panel-line);border-radius:999px;
     padding:.4rem;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
@@ -874,7 +879,7 @@
   footer .footcontact{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin:0 0 1.2rem;font-size:1.02rem}
   @media (max-width:820px){
     .quickcontact{display:none}
-    .contactbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1.15fr 1fr;
+    .contactbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr 1.15fr 1fr;
       gap:.5rem;padding:.6rem .7rem calc(.6rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
       background:rgba(3,17,31,.92);border-top:1px solid var(--panel-line);
       backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
@@ -965,11 +970,21 @@
 <div id="errbox" role="alert"></div>
 
 
+<nav class="mainnav" aria-label="Main menu">
+  <a href="https://howroyaltieswork.com/">Home</a>
+  <a class="toolkit" href="https://howroyaltieswork.com/toolkit.html">Toolkit</a>
+  <a href="https://howroyaltieswork.com/properties.html">Properties</a>
+  <a href="https://howroyaltieswork.com/sell.html">Sell</a>
+  <a href="https://howroyaltieswork.com/referrals.html">Referrals</a>
+  <a href="https://howroyaltieswork.com/blog/">Blog</a>
+  <a href="https://howroyaltieswork.com/links.html">Links</a>
+</nav>
 <nav class="quickcontact" aria-label="Contact Thomas">
   <a class="call" href="tel:+13039178278">☎ 303-917-8278</a>
   <a class="mail" href="mailto:thomas@petropeakinvest.com?subject=Question%20about%20how%20royalties%20work&body=Hi%20Thomas%2C%0A%0AI%20was%20on%20How%20Royalties%20Work%20and%20I%20have%20a%20question%3A%0A%0A">✉ Email Thomas</a>
 </nav>
-<nav class="contactbar" aria-label="Watch, call, or email">
+<nav class="contactbar" aria-label="Toolkit, videos, call, or email">
+  <a href="https://howroyaltieswork.com/toolkit.html">Toolkit</a>
   <a href="#videos">▶ Videos</a>
   <a class="call" href="tel:+13039178278">☎ Call Thomas</a>
   <a class="mail" href="mailto:thomas@petropeakinvest.com?subject=Question%20about%20how%20royalties%20work&body=Hi%20Thomas%2C%0A%0AI%20was%20on%20How%20Royalties%20Work%20and%20I%20have%20a%20question%3A%0A%0A">✉ Email</a>
@@ -989,7 +1004,7 @@
       </div>
       <p class="herocontact">New here, or staring at a royalty statement you don’t understand? Call <a href="tel:+13039178278">303-917-8278</a> or email <a href="mailto:thomas@petropeakinvest.com?subject=Question%20about%20how%20royalties%20work&body=Hi%20Thomas%2C%0A%0AI%20was%20on%20How%20Royalties%20Work%20and%20I%20have%20a%20question%3A%0A%0A">thomas@petropeakinvest.com</a>. Education first, no pitch.</p>
       <nav class="jumpnav" aria-label="Jump to a lesson">
-        <a href="#layers">The rock</a><a href="#owners">Two owners</a><a href="#calc">Build a check</a><a href="#videos">Videos</a><a href="#blog">Blog</a><a href="#questions">Questions</a><a href="#contact">Contact</a>
+        <a href="#layers">The rock</a><a href="#owners">Two owners</a><a href="#calc">Build a check</a><a href="#videos">Videos</a><a href="#blog">Blog</a><a href="#questions">Questions</a><a href="https://howroyaltieswork.com/toolkit.html">Toolkit</a><a href="https://howroyaltieswork.com/properties.html">Properties</a><a href="https://howroyaltieswork.com/sell.html">Sell</a><a href="https://howroyaltieswork.com/referrals.html">Referrals</a><a href="#contact">Contact</a>
       </nav>
       <div class="scrollcue"><span class="line"></span><span>Scroll to go underground</span></div>
     </div>
@@ -1293,7 +1308,7 @@
 <footer>
   <div class="inner">
     <p style="font-weight:900;font-size:1.3rem;margin-bottom:.7rem">How Royalties Work</p>
-    <p class="footcontact"><a href="tel:+13039178278">☎ 303-917-8278</a><a href="mailto:thomas@petropeakinvest.com?subject=Question%20about%20how%20royalties%20work&body=Hi%20Thomas%2C%0A%0AI%20was%20on%20How%20Royalties%20Work%20and%20I%20have%20a%20question%3A%0A%0A">✉ thomas@petropeakinvest.com</a><a href="#videos">▶ Watch the videos</a><a href="#calc">Build a royalty check</a><a href="#blog">Read the blog</a><a href="#questions">Common questions</a></p>
+    <p class="footcontact"><a href="tel:+13039178278">☎ 303-917-8278</a><a href="mailto:thomas@petropeakinvest.com?subject=Question%20about%20how%20royalties%20work&body=Hi%20Thomas%2C%0A%0AI%20was%20on%20How%20Royalties%20Work%20and%20I%20have%20a%20question%3A%0A%0A">✉ thomas@petropeakinvest.com</a><a href="#videos">▶ Watch the videos</a><a href="#calc">Build a royalty check</a><a href="#blog">Read the blog</a><a href="#questions">Common questions</a><a href="https://howroyaltieswork.com/toolkit.html">Mineral Buyer’s Toolkit</a><a href="https://howroyaltieswork.com/properties.html">Properties</a><a href="https://howroyaltieswork.com/sell.html">Sell minerals</a><a href="https://howroyaltieswork.com/referrals.html">Referrals</a><a href="https://howroyaltieswork.com/links.html">Links</a></p>
     <p class="fine" style="max-width:46rem">Oil, gas, and mineral rights in plain English. Everything here is education only — not investment, legal, or tax advice, and not an offer to buy or sell any security or mineral interest. Royalty income depends on production, prices, and the terms of each lease, and it can decline or stop. Talk to your own qualified advisors before making decisions about minerals or royalties.</p>
   </div>
 </footer>
