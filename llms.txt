@@ -20,6 +20,28 @@ Website: https://howroyaltieswork.com/
 - [Mineral Owner vs. Royalty Investor: What Is the Difference?](https://howroyaltieswork.com/blog/mineral-owner-vs-royalty-investor.html): Mineral owners, royalty owners, and investors can all receive oil and gas income, but they own different rights and take different risks.
 - [Questions to Ask Before Buying Mineral Rights](https://howroyaltieswork.com/blog/questions-to-ask-before-buying-mineral-rights.html): A practical checklist of questions about title, leases, production, decline, operators, taxes, and documents before buying minerals or royalties.
 
+## Additional lessons
+
+- [What Is Net Revenue Interest (NRI)?](https://howroyaltieswork.com/blog/net-revenue-interest.html): Learn what net revenue interest measures, how to calculate it from a working interest and royalty burdens, and how it differs from net cash.
+- [What Is an Overriding Royalty Interest?](https://howroyaltieswork.com/blog/overriding-royalty-interest.html): See how an overriding royalty is carved from a leasehold, who bears it, and what to check when the underlying lease ends.
+- [Why Did My Oil or Gas Royalty Check Go Down?](https://howroyaltieswork.com/blog/why-royalty-check-went-down.html): Use a two-statement comparison to separate price, sold volume, ownership, deductions and prior-period adjustments when royalty payments drop.
+- [How Are Oil Royalties Calculated?](https://howroyaltieswork.com/blog/how-oil-royalties-are-calculated.html): Follow a worked oil royalty calculation from barrels sold and price per barrel to owner decimal, gross share and example net payment.
+- [How Are Natural Gas Royalties Calculated?](https://howroyaltieswork.com/blog/how-gas-royalties-are-calculated.html): Learn how to match Mcf and MMBtu, use the correct owner decimal, and avoid counting gas, liquids or deductions twice on a royalty statement.
+- [What Are Post-Production Royalty Deductions?](https://howroyaltieswork.com/blog/post-production-royalty-deductions.html): Identify gathering, compression, processing and transportation charges on an oil or gas royalty statement, and know which documents to compare.
+- [How to Read an Oil and Gas Lease](https://howroyaltieswork.com/blog/how-to-read-an-oil-and-gas-lease.html): Find the clauses that determine what an oil and gas lease covers, how long it can last, how royalty is valued and what land it can hold.
+- [What Is a Delay Rental in an Oil and Gas Lease?](https://howroyaltieswork.com/blog/oil-and-gas-delay-rental.html): Understand delay rentals, how paid-up leases differ, and how to distinguish a lease bonus, a delay rental and a shut-in royalty.
+- [What Is a Shut-In Royalty?](https://howroyaltieswork.com/blog/shut-in-royalty.html): Learn how a shut-in royalty can keep certain oil and gas leases in effect, and which conditions, deadlines and records to check.
+- [What Is an Oil and Gas Spacing Unit?](https://howroyaltieswork.com/blog/oil-gas-spacing-unit.html): Distinguish spacing rules from pooling and payment allocation, and learn what to check on a unit order, map or drilling permit.
+- [What Is a Horizontal Well Lateral?](https://howroyaltieswork.com/blog/horizontal-well-lateral.html): Read a horizontal well plat by identifying the surface location, heel, toe, producing interval, and first and last take points.
+- [PDP vs. Undeveloped Acreage in Oil and Gas](https://howroyaltieswork.com/blog/pdp-vs-undeveloped-acreage.html): Distinguish proved developed producing reserves, proved undeveloped reserves and undeveloped acreage before comparing wells or royalty history.
+- [What Happens When an Oil or Gas Well Is Plugged?](https://howroyaltieswork.com/blog/what-happens-when-a-well-is-plugged.html): Learn what plugging changes for a well, how to verify the report, and why plugging does not automatically answer what happens to a lease.
+- [Mineral Rights vs. Royalty Rights](https://howroyaltieswork.com/blog/mineral-rights-vs-royalty-rights.html): Compare what a mineral deed and a royalty deed may convey, including leasing authority, bonus rights, payment rights and duration.
+- [Questions to Ask a Landman About an Oil and Gas Lease](https://howroyaltieswork.com/blog/questions-to-ask-a-landman.html): Use this first-call checklist to confirm whom a landman represents, which acreage is involved, and what documents to ask for before reviewing a lease.
+- [How a Mineral Rights Sale Works](https://howroyaltieswork.com/blog/how-to-sell-mineral-rights.html): Understand the documents and steps in a mineral rights sale, from defining the proposed interest to checking the deed, payment and payor update.
+- [How to Read an Oil or Gas Well Decline Curve](https://howroyaltieswork.com/blog/how-to-read-a-decline-curve.html): Read the axes, separate measured production from forecast, and see why a partial month or downtime can distort an apparent well decline rate.
+- [Operating vs. Non-Operating Working Interest](https://howroyaltieswork.com/blog/operating-vs-non-operating-working-interest.html): Understand why a non-operating working interest may still get cost bills, and which documents explain operator duties, votes and revenue.
+- [How a Mineral Rights Purchase Works](https://howroyaltieswork.com/blog/how-mineral-rights-purchase-works.html): Follow the paperwork in a mineral rights purchase, from the interest description and title review through closing, recording and payor updates.
+
 ## Core definitions
 
 - Royalty check: A mineral or royalty owner's share of money from oil or gas sold, usually based on volume, price, royalty rate, and decimal interest.
