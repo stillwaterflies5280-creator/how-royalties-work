@@ -1,0 +1,66 @@
+/* How Royalties Work — one clean static header, identical on every page.
+   No JavaScript, no sticky/fixed positioning, nothing overlays the links. */
+.site-header{
+  position:relative;
+  z-index:10;
+  background:#041a2e;
+  border-bottom:2px solid #f2a900;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+.site-header nav{
+  max-width:1100px;
+  margin:0 auto;
+  padding:10px 12px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:6px;
+}
+.site-header a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:48px;
+  padding:10px 16px;
+  border-radius:8px;
+  color:#ffffff;
+  font-size:16px;
+  font-weight:700;
+  line-height:1.1;
+  text-decoration:none;
+  white-space:nowrap;
+}
+.site-header a:hover,
+.site-header a:focus-visible{
+  background:#123a5c;
+  color:#ffffff;
+  outline:3px solid #2fd4c4;
+  outline-offset:1px;
+}
+.site-header a[aria-current="page"]{
+  background:#f2a900;
+  color:#111827;
+}
+.site-header a.call{
+  background:#0e766e;
+  color:#ffffff;
+}
+.site-header a.call:hover,
+.site-header a.call:focus-visible{
+  background:#0b5f59;
+}
+@media (max-width:820px){
+  .site-header nav{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:6px;
+    padding:8px;
+  }
+  .site-header a{
+    min-height:50px;
+    padding:8px 2px;
+    font-size:15px;
+    white-space:normal;
+    text-align:center;
+  }
+}
