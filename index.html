@@ -663,7 +663,7 @@
   /* hero */
   #hero{align-items:flex-end;padding-top:4.5rem;padding-bottom:3.5svh}
   #hero::before{content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(180deg,rgba(4,20,38,.25) 0%,transparent 34%,rgba(4,20,38,.38) 62%,rgba(3,14,26,.82) 100%)}
+    background:linear-gradient(180deg,rgba(4,20,38,.12) 0%,transparent 42%,rgba(4,20,38,.22) 68%,rgba(3,14,26,.72) 100%)}
   #hero .wrap{position:relative;text-shadow:0 2px 18px rgba(2,12,24,.75),0 1px 4px rgba(2,12,24,.8)}
   #hero .wrap{max-width:900px}
   #hero .tagline{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.18em;font-size:.78rem;
@@ -1854,7 +1854,8 @@ var pump={};
   g.add(cyl(0.3,0.38,0.85,teal,-4.28,0.55,0,16));
   var valve=new THREE.Mesh(new THREE.TorusGeometry(0.24,0.06,10,24),amber);
   valve.position.set(-4.28,1.12,0.34);valve.castShadow=true;g.add(valve);
-  g.position.set(-3.4,0.45,1.6);
+  g.position.set(-2.2,0.45,3.2);
+  g.scale.setScalar(1.38);
   scene.add(g);
   pump={group:g,pivot:pivot,crank:crank,rod:rod,rodBaseY:1.85};
 })();
@@ -1969,7 +1970,7 @@ var motes;
 
 /* ---------- camera chapters ---------- */
 var CAMS={
-  hero:     {pos:[14.5,8.5,33], look:[-1.5,-3.4,0], tags:['tag-pump','tag-tank']},
+  hero:     {pos:[11.5,7.2,29], look:[-2.2,-1.2,0], tags:['tag-pump','tag-tank']},
   layers:   {pos:[17,2.5,37],   look:[0,-5.2,0],    tags:['tag-surface','tag-reservoir']},
   reservoir:{pos:[8.5,-9.2,25], look:[0.5,-13.3,0], tags:['tag-reservoir','tag-lateral']},
   drilling: {pos:[-17,-3.5,33], look:[1.5,-8.2,0], tags:['tag-lateral','tag-pump']},
@@ -1988,7 +1989,7 @@ var tagEls={};
   tagEls[id]=document.getElementById(id);
 });
 var TAG_ANCHORS={
-  'tag-pump':new THREE.Vector3(-4.2,5.6,1.6),
+  'tag-pump':new THREE.Vector3(-2.7,6.4,3.2),
   'tag-surface':new THREE.Vector3(9.5,1.4,4.6),
   'tag-reservoir':new THREE.Vector3(6.5,-11.9,7.4),
   'tag-lateral':new THREE.Vector3(9.5,-14.7,3.2),
