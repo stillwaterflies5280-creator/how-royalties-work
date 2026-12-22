@@ -45,7 +45,17 @@ h1{font-size:clamp(30px,7vw,46px);line-height:1.1;margin:18px 0 8px;text-align:c
 .pill{display:block;width:max-content;max-width:92vw;margin:14px auto 0;background:rgba(6,32,58,.75);border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700}
 .scene{perspective:900px;margin:26px auto 6px;max-width:640px}
 .stage{transform-style:preserve-3d;transition:transform .15s linear}
-.pump{text-align:center;font-size:74px;line-height:1;filter:drop-shadow(0 10px 14px rgba(0,0,0,.4))}
+.pumpjack{display:block;width:min(420px,88vw);margin:0 auto;filter:drop-shadow(0 12px 16px rgba(0,0,0,.35))}
+.beam{transform-origin:175px 45px;animation:rock 2.2s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.progress{position:fixed;left:0;top:0;height:5px;background:linear-gradient(90deg,var(--teal),var(--gold));width:0;z-index:99}
+.stop{opacity:.25;transform:translateY(26px) rotateX(6deg);transition:all .6s ease}
+.stop.seen{opacity:1;transform:none}
+.hud{position:fixed;left:10px;bottom:14px;z-index:60;background:rgba(6,32,58,.92);border:1px solid var(--gold);border-radius:12px;padding:8px 12px;font-weight:800;font-size:14px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:98;overflow:hidden}
+.confetti i{position:absolute;top:-14px;width:10px;height:16px;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
+@media(prefers-reduced-motion:reduce){.beam,.confetti i{animation:none}.stop{transition:none;opacity:1;transform:none}}
 .grass{height:26px;background:linear-gradient(180deg,#3fae5a,#2c7a3f);border-radius:10px 10px 0 0}
 .layer{position:relative;padding:16px 18px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);border-top:2px dashed rgba(255,255,255,.35)}
 .layer small{display:block;font-weight:500;color:rgba(255,255,255,.9)}
@@ -82,7 +92,7 @@ h1{font-size:clamp(30px,7vw,46px);line-height:1.1;margin:18px 0 8px;text-align:c
 footer{color:var(--mut);font-size:14px;text-align:center;padding:24px 16px 44px}
 </style>
 </head>
-<body>
+<body><div class="progress" id="prog"></div><div class="hud">⭐ Stops <span id="stops">0/5</span></div>
 <header>
 <a href="/">Home</a><a href="/toolkit.html">Toolkit</a><a href="/properties.html">Properties</a><a href="/sell.html">Sell</a><a href="/referrals.html">Referrals</a><a href="/blog/">Blog</a><a href="/links.html">Links</a><a class="on" href="/lesson.html">3D Lesson</a><a class="call" href="tel:+13039178278">Call Thomas</a>
 </header>
@@ -92,7 +102,14 @@ footer{color:var(--mut);font-size:14px;text-align:center;padding:24px 16px 44px}
 <p class="sub">Start at the pumpjack. Scroll down through the rock, sideways through the well, and all the way to a royalty check. Small quiz at the end.</p>
 
 <div class="scene"><div class="stage" id="stage">
-<div class="pump">🏗️</div>
+<svg class="pumpjack" viewBox="0 0 320 170" role="img" aria-label="Animated pumpjack">
+<g class="beam"><rect x="30" y="38" width="230" height="13" rx="6" fill="#0d2b45"/><circle cx="42" cy="44" r="22" fill="#f5b942"/><rect x="238" y="30" width="34" height="42" rx="10" fill="#14b8a6"/></g>
+<path d="M145 160 L175 55 L205 160" stroke="#0d2b45" stroke-width="13" fill="none" stroke-linecap="round"/>
+<circle cx="175" cy="52" r="11" fill="#f5b942"/>
+<line x1="255" y1="70" x2="255" y2="160" stroke="#d7dde6" stroke-width="6"/>
+<circle cx="105" cy="140" r="27" fill="none" stroke="#0d2b45" stroke-width="10"/>
+<rect x="20" y="158" width="280" height="9" rx="4" fill="#0d2b45"/>
+</svg>
 <div class="grass"></div>
 <div class="layer l1"><div class="pipe"></div>Topsoil &amp; surface<small>Farms, houses, roads. Surface rights live here.</small></div>
 <div class="layer l2"><div class="pipe"></div>Sandstone &amp; shale<small>Old rock layers, stacked like a layer cake.</small></div>
@@ -156,7 +173,7 @@ function onScroll(){
   var max=document.documentElement.scrollHeight-innerHeight;
   var p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
   stage.style.transform='rotateX('+(8+p*16)+'deg) rotateY('+(-6+p*12)+'deg)';
-  depth.textContent=Math.round(p*7500).toLocaleString()+' ft';
+  depth.textContent=Math.round(p*7500).toLocaleString()+' ft';document.getElementById('prog').style.width=(p*100)+'%';
 }
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 function money(n){return '$'+Math.round(n).toLocaleString()}
@@ -176,9 +193,13 @@ document.querySelectorAll('.q').forEach(function(q){
     if(q.dataset.done)return;q.dataset.done=1;answered++;
     if(i===a){b.classList.add('right');correct++}else{b.classList.add('wrong');btns[a].classList.add('right')}
     q.querySelector('.why').style.display='block';
-    if(answered===total)document.getElementById('score').textContent='You scored '+correct+' of '+total+(correct===total?' — perfect. You understand where the check comes from.':'. The toolkit below walks through each piece in plain English.');
+    if(answered===total){if(correct===total)confetti();document.getElementById('score').textContent='You scored '+correct+' of '+total+(correct===total?' — perfect. You understand where the check comes from.':'. The toolkit below walks through each piece in plain English.');}
   })});
 });
+var seen=new Set();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('seen');seen.add(e.target);document.getElementById('stops').textContent=seen.size+'/5'}})},{threshold:.25});
+document.querySelectorAll('.stop').forEach(function(el){io.observe(el)});
+function confetti(){var c=document.createElement('div');c.className='confetti';var cols=['#f5b942','#14b8a6','#fff','#7ec8e3'];for(var i=0;i<70;i++){var p=document.createElement('i');p.style.left=Math.random()*100+'vw';p.style.background=cols[i%4];p.style.animationDelay=(Math.random()*.7)+'s';c.appendChild(p)}document.body.appendChild(c);setTimeout(function(){c.remove()},3600)}
 </script>
 </body>
 </html>
