@@ -948,6 +948,10 @@
     .scrollcue .line{animation:none}
     .btn,.vid,.contactcard{transition:none}
   }
+
+  /* bottom sections appended after footer: lift above fixed pumpjack canvas */
+  #types-of-royalties,#toolkit,#podcast,#newsletter{position:relative;z-index:4;min-height:0;display:block;pointer-events:auto;width:calc(100% - 2.5rem)}
+  @media (max-width:820px){#types-of-royalties,#toolkit,#podcast,#newsletter{width:calc(100% - 4.6rem);margin-left:.85rem !important}}
 </style>
 <link rel="stylesheet" href="/assets/site-header.css?v=20261219-clean">
 </head>
