@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RY0TBMGV0J"></script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zwau5c0csq");
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-RY0TBMGV0J', {'anonymize_ip': true, 'allow_google_signals': false, 'allow_ad_personalization_signals': false});
+</script>
+<meta charset="utf-8" /><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#06203a" />
+<title>Interactive 3D Lesson: Scroll Down to the Oil | How Royalties Work</title>
+<meta name="description" content="Scroll from the pumpjack down through rock layers to a horizontal well, see the two kinds of owners, build a royalty check yourself, and take a short quiz. Plain English, education only." />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<meta name="author" content="Thomas Frank" />
+<link rel="canonical" href="https://howroyaltieswork.com/lesson.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="How Royalties Work" />
+<meta property="og:title" content="Interactive 3D Lesson: Scroll Down to the Oil" />
+<meta property="og:description" content="Pumpjack to rock layers to horizontal well to royalty check — then a short quiz. Plain English, education only." />
+<meta property="og:url" content="https://howroyaltieswork.com/lesson.html" />
+<meta property="og:image" content="https://howroyaltieswork.com/assets/share.png" />
+<style>
+:root{--navy:#06203a;--navy2:#0d2b45;--teal:#14b8a6;--gold:#f5b942;--ink:#fff;--mut:#cfe3f5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,#7ec8e3 0,#06203a 320px,#04182e 100%);color:var(--ink);line-height:1.55}
+a{color:var(--gold)}
+header{position:sticky;top:0;z-index:50;background:rgba(6,32,58,.96);border-bottom:2px solid var(--gold);padding:10px 14px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+header a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:6px 8px;border-radius:8px}
+header a.on{background:var(--gold);color:#06203a}
+header a.call{background:var(--teal);color:#04231f}
+.wrap{max-width:820px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.1;margin:18px 0 8px;text-align:center;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.sub{text-align:center;color:var(--mut);max-width:640px;margin:0 auto 10px}
+.pill{display:block;width:max-content;max-width:92vw;margin:14px auto 0;background:rgba(6,32,58,.75);border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700}
+.scene{perspective:900px;margin:26px auto 6px;max-width:640px}
+.stage{transform-style:preserve-3d;transition:transform .15s linear}
+.pump{text-align:center;font-size:74px;line-height:1;filter:drop-shadow(0 10px 14px rgba(0,0,0,.4))}
+.grass{height:26px;background:linear-gradient(180deg,#3fae5a,#2c7a3f);border-radius:10px 10px 0 0}
+.layer{position:relative;padding:16px 18px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);border-top:2px dashed rgba(255,255,255,.35)}
+.layer small{display:block;font-weight:500;color:rgba(255,255,255,.9)}
+.l1{background:linear-gradient(90deg,#8a5a33,#a06a3c)}
+.l2{background:linear-gradient(90deg,#6b6f78,#82868f)}
+.l3{background:linear-gradient(90deg,#4a4e57,#5d616b)}
+.l4{background:linear-gradient(90deg,#2e2a26,#423c35)}
+.l5{background:linear-gradient(90deg,#191512,#2a2118);border-radius:0 0 12px 12px;padding-bottom:26px}
+.pipe{position:absolute;left:50%;top:0;bottom:0;width:10px;margin-left:-5px;background:repeating-linear-gradient(180deg,#d7dde6 0 14px,#9aa6b5 14px 28px);border-radius:5px;opacity:.95}
+.well{position:relative;height:14px;background:#d7dde6;border-radius:7px;margin:14px 4% 4px}
+.well:after{content:"🛢️ oil + gas flow this way →";position:absolute;right:0;top:-26px;font-size:13px;color:var(--gold);font-weight:700}
+.depth{position:fixed;right:10px;bottom:14px;z-index:60;background:rgba(6,32,58,.92);border:1px solid var(--teal);color:#fff;border-radius:12px;padding:8px 12px;font-weight:800;font-size:14px}
+.depth span{color:var(--gold)}
+.stop{background:rgba(13,43,69,.92);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:20px;margin:26px 0;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.stop h2{margin:0 0 8px;font-size:clamp(22px,5vw,30px)}
+.stop .tag{color:var(--teal);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+.owners{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.owners{grid-template-columns:1fr}}
+.owner{border-radius:14px;padding:16px;background:#0a3557;border:1px solid rgba(255,255,255,.2)}
+.owner b{font-size:19px}
+.calc label{display:block;margin:14px 0 4px;font-weight:700}
+.calc input[type=range]{width:100%;accent-color:var(--gold);height:34px}
+.out{background:#04231f;border:1px solid var(--teal);border-radius:14px;padding:16px;margin-top:16px;font-size:17px}
+.out b{color:var(--gold);font-size:24px}
+.q{margin:18px 0}
+.q p{font-weight:700;margin:0 0 8px}
+.q button{display:block;width:100%;text-align:left;margin:7px 0;padding:13px 15px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:#0a3557;color:#fff;font-size:16px;cursor:pointer}
+.q button.right{background:#14532d;border-color:#22c55e}
+.q button.wrong{background:#5b1d1d;border-color:#ef4444}
+.q .why{display:none;color:var(--mut);margin-top:6px}
+.score{font-size:20px;font-weight:800;color:var(--gold);text-align:center;margin-top:14px}
+.cta{display:block;text-align:center;background:var(--gold);color:#06203a;font-weight:800;text-decoration:none;border-radius:14px;padding:16px;margin:14px 0;font-size:17px}
+.cta.teal{background:var(--teal);color:#04231f}
+footer{color:var(--mut);font-size:14px;text-align:center;padding:24px 16px 44px}
+</style>
+</head>
+<body>
+<header>
+<a href="/">Home</a><a href="/toolkit.html">Toolkit</a><a href="/properties.html">Properties</a><a href="/sell.html">Sell</a><a href="/referrals.html">Referrals</a><a href="/blog/">Blog</a><a href="/links.html">Links</a><a class="on" href="/lesson.html">3D Lesson</a><a class="call" href="tel:+13039178278">Call Thomas</a>
+</header>
+<div class="wrap">
+<span class="pill">Education only · Plain English · About 3 minutes</span>
+<h1>Scroll down to the oil</h1>
+<p class="sub">Start at the pumpjack. Scroll down through the rock, sideways through the well, and all the way to a royalty check. Small quiz at the end.</p>
+
+<div class="scene"><div class="stage" id="stage">
+<div class="pump">🏗️</div>
+<div class="grass"></div>
+<div class="layer l1"><div class="pipe"></div>Topsoil &amp; surface<small>Farms, houses, roads. Surface rights live here.</small></div>
+<div class="layer l2"><div class="pipe"></div>Sandstone &amp; shale<small>Old rock layers, stacked like a layer cake.</small></div>
+<div class="layer l3"><div class="pipe"></div>Deep shale<small>About a mile down. Still not the oil.</small></div>
+<div class="layer l4"><div class="pipe"></div>Source rock<small>Where oil and gas formed over millions of years.</small></div>
+<div class="layer l5"><div class="pipe"></div>Reservoir rock — about 7,500 feet down<small>Tiny pores in the rock hold oil and gas. The well turns sideways here.</small>
+<div class="well"></div></div>
+</div></div>
+
+<section class="stop"><div class="tag">Stop 1 · The layer cake</div>
+<h2>Two different estates, same land</h2>
+<p>The surface and the minerals underneath can belong to two different people. Owning the dirt on top does not automatically mean you own the oil and gas below it. That split is called a severed mineral estate, and it is why mineral ownership is worth checking before you buy or sell rural land.</p></section>
+
+<section class="stop"><div class="tag">Stop 2 · About 7,500 feet down</div>
+<h2>The well turns sideways</h2>
+<p>Modern wells drill straight down, then curve and run sideways for a mile or more through the reservoir rock. One well can pass under several neighbors. When minerals from several owners are combined into one drilling unit, that is pooling — everyone shares production in proportion to their acreage in the unit.</p></section>
+
+<section class="stop"><div class="tag">Stop 3 · Two kinds of owners</div>
+<h2>Who pays, and who just gets a check?</h2>
+<div class="owners">
+<div class="owner"><b>🛠️ Working interest</b><p>The operator side. Funds the drilling, pays monthly operating costs, and keeps the biggest share of revenue in exchange for that risk.</p></div>
+<div class="owner"><b>🧾 Royalty interest</b><p>A share of the oil and gas sales, with no share of drilling or repair bills. If the well produces and sells, a check follows. If it stops, the check stops.</p></div>
+</div></section>
+
+<section class="stop calc"><div class="tag">Stop 4 · Build a check</div>
+<h2>Move the sliders</h2>
+<p>A royalty check is production × price × your decimal share, minus production taxes and any deductions your lease allows.</p>
+<label>Barrels sold this month: <span id="vProd">1,500</span></label>
+<input type="range" id="prod" min="100" max="10000" step="100" value="1500">
+<label>Price per barrel: $<span id="vPrice">72</span></label>
+<input type="range" id="price" min="30" max="120" step="1" value="72">
+<label>Your decimal share: <span id="vDec">3.125</span>%</label>
+<input type="range" id="dec" min="0.25" max="12.5" step="0.125" value="3.125">
+<div class="out">Gross sales <span id="gross"></span><br>Your share before taxes &amp; deductions<br><b id="check"></b></div>
+<p>Example: a 12.5% royalty on 25% of a pooled unit is a 3.125% decimal. Taxes and lease-allowed deductions come off after this number.</p></section>
+
+<section class="stop" id="quiz"><div class="tag">Final stop · Small quiz</div>
+<h2>Four quick questions</h2>
+<div class="q" data-a="1"><p>1. Does a royalty owner pay for drilling or repairs?</p>
+<button>Yes, a share of every bill</button><button>No — royalty is a share of sales, with no drilling bills</button><button>Only in the first year</button>
+<div class="why">Royalty interest takes no share of drilling or operating costs. That risk sits with working-interest owners.</div></div>
+<div class="q" data-a="2"><p>2. A well sells 1,500 barrels at $72. Your decimal is 3.125%. Your share before deductions is about…</p>
+<button>$337</button><button>$33,750</button><button>$3,375</button>
+<div class="why">1,500 × $72 = $108,000. $108,000 × 3.125% = $3,375, before taxes and lease-allowed deductions.</div></div>
+<div class="q" data-a="0"><p>3. The well is on your neighbor's land, but your minerals are in the pooled unit. Do you get paid?</p>
+<button>Yes — pooled owners share by acreage in the unit</button><button>No — only the surface owner at the wellhead</button><button>Only if you signed last</button>
+<div class="why">Pooling combines owners into one unit. Everyone in the unit shares production in proportion to their acreage.</div></div>
+<div class="q" data-a="1"><p>4. Why can a royalty check shrink even when oil prices rise?</p>
+<button>Checks only change once a year</button><button>The well produced less — wells decline, young wells fastest</button><button>The bank keeps the difference</button>
+<div class="why">Production decline, price, taxes, and deductions all move the check. Compare statements line by line.</div></div>
+<div class="score" id="score"></div>
+<a class="cta" href="/toolkit.html">Get the free Mineral Toolkit</a>
+<a class="cta teal" href="https://us06web.zoom.us/meeting/register/SiZ03lm9S6ia7jNi-StiCg" target="_blank" rel="noopener noreferrer">Free live class — January 21, 2027 · 12:00 PM MST · John Jordan</a>
+</section>
+</div>
+<div class="depth">Depth <span id="depth">0 ft</span></div>
+<footer>How Royalties Work is education only. It is not investment, legal, or tax advice, and it is not an offer to buy or sell any security or mineral interest. Royalty income can decline or stop.<br>Questions: <a href="mailto:thomas@petropeakinvest.com">thomas@petropeakinvest.com</a> · <a href="tel:+13039178278">303-917-8278</a></footer>
+<script>
+var stage=document.getElementById('stage'),depth=document.getElementById('depth');
+function onScroll(){
+  var max=document.documentElement.scrollHeight-innerHeight;
+  var p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+  stage.style.transform='rotateX('+(8+p*16)+'deg) rotateY('+(-6+p*12)+'deg)';
+  depth.textContent=Math.round(p*7500).toLocaleString()+' ft';
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+function money(n){return '$'+Math.round(n).toLocaleString()}
+function calc(){
+  var prod=+document.getElementById('prod').value,price=+document.getElementById('price').value,dec=+document.getElementById('dec').value;
+  document.getElementById('vProd').textContent=prod.toLocaleString();
+  document.getElementById('vPrice').textContent=price;
+  document.getElementById('vDec').textContent=dec;
+  document.getElementById('gross').textContent=money(prod*price);
+  document.getElementById('check').textContent=money(prod*price*dec/100);
+}
+['prod','price','dec'].forEach(function(id){document.getElementById(id).addEventListener('input',calc)});calc();
+var answered=0,correct=0,total=document.querySelectorAll('.q').length;
+document.querySelectorAll('.q').forEach(function(q){
+  var a=+q.dataset.a,btns=q.querySelectorAll('button');
+  btns.forEach(function(b,i){b.addEventListener('click',function(){
+    if(q.dataset.done)return;q.dataset.done=1;answered++;
+    if(i===a){b.classList.add('right');correct++}else{b.classList.add('wrong');btns[a].classList.add('right')}
+    q.querySelector('.why').style.display='block';
+    if(answered===total)document.getElementById('score').textContent='You scored '+correct+' of '+total+(correct===total?' — perfect. You understand where the check comes from.':'. The toolkit below walks through each piece in plain English.');
+  })});
+});
+</script>
+</body>
+</html>
