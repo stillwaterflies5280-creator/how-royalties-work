@@ -35,6 +35,7 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,#7ec8e3 0,#06203a 320px,#04182e 100%);color:var(--ink);line-height:1.55}
 a{color:var(--gold)}
+#build-check,#quiz{scroll-margin-top:145px}
 header{position:sticky;top:0;z-index:50;background:rgba(6,32,58,.96);border-bottom:2px solid var(--gold);padding:10px 14px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center}
 header a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:6px 8px;border-radius:8px}
 header a.on{background:var(--gold);color:#06203a}
@@ -134,7 +135,7 @@ footer{color:var(--mut);font-size:14px;text-align:center;padding:24px 16px 44px}
 <div class="owner"><b>🧾 Royalty interest</b><p>A share of the oil and gas sales, with no share of drilling or repair bills. If the well produces and sells, a check follows. If it stops, the check stops.</p></div>
 </div></section>
 
-<section class="stop calc"><div class="tag">Stop 4 · Build a check</div>
+<section class="stop calc" id="build-check"><div class="tag">Stop 4 · Build a check</div>
 <h2>Move the sliders</h2>
 <p>A royalty check is production × price × your decimal share, minus production taxes and any deductions your lease allows.</p>
 <label>Barrels sold this month: <span id="vProd">1,500</span></label>
