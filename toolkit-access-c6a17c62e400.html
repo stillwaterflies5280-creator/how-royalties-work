@@ -88,7 +88,7 @@ ol.blueprint{padding-left:1.3rem}ol.blueprint li{margin:13px 0}ol.blueprint b{co
 
 <section><div class="wrap"><h2>Your six tools</h2><p class="sub">The lessons on the website explain the ideas. These are the hands-on versions you work through with your own numbers and documents.</p>
 <div class="grid">
-<a class="card pathcard" href="#calculator"><div class="path">🧮</div><h3>1. Royalty calculator</h3><p>Low, base, and high price scenarios with taxes and deductions.</p></a>
+<a class="card pathcard" href="#calculator"><div class="path">🧮</div><h3>1. Royalty calculator</h3><p>Price scenarios, plus a 20-year income projector with decline, future wells, and breakeven.</p></a>
 <a class="card pathcard" href="#blueprint"><div class="path">🗺️</div><h3>2. Buyer’s Blueprint</h3><p>The 10 steps, in order, before money changes hands.</p></a>
 <a class="card pathcard" href="#check-checklist"><div class="path">🧾</div><h3>3. Royalty check checklist</h3><p>Work a statement line by line and spot what changed.</p></a>
 <a class="card pathcard" href="#inherited"><div class="path">🗝️</div><h3>4. Inherited minerals first steps</h3><p>Documents, payor, division order, and unclaimed money.</p></a>
@@ -111,6 +111,195 @@ ol.blueprint{padding-left:1.3rem}ol.blueprint li{margin:13px 0}ol.blueprint b{co
 <tbody id="scenarios"></tbody></table></div>
 <p class="small" id="calcNote"></p>
 <p class="note"><strong>How to use it:</strong> if a purchase only works at the high price, it does not work. Run your real decimal from the division order, not a seller’s rounded number.</p>
+<!-- Advanced mineral income projector: original How Royalties Work implementation.
+     Insert inside Tool 1 (#calculator) after the price-scenario note. -->
+<style>
+.adv{margin-top:26px;border-top:2px solid #e5dcc9;padding-top:22px}
+.adv h3{font-size:26px;letter-spacing:-.03em;margin:0 0 6px}
+.adv .rowline{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;align-items:end;margin:10px 0}
+.adv .rowline label{margin:0}
+.adv .del{background:#fff;border:1px solid #d8cfba;border-radius:12px;padding:14px 12px;font:inherit;font-weight:800;cursor:pointer}
+.adv .addbtn{background:#17202a;color:#fff;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:800;cursor:pointer;margin:6px 0 14px}
+.adv .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:18px 0}
+.adv .stat{background:#10202b;color:#fff;border-radius:16px;padding:16px}
+.adv .stat b{display:block;font-size:26px;color:#f2c14e;margin-top:4px}
+.adv .stat span{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#dbe6ee}
+.adv svg{width:100%;height:auto;display:block;background:#fbf8f1;border:1px solid #e5dcc9;border-radius:16px}
+.adv .legend{font-size:13px;color:#47525e;margin:8px 0 0}
+.adv .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 4px 0 10px;vertical-align:-1px}
+@media(max-width:640px){.adv .rowline{grid-template-columns:1fr 1fr}.adv .del{grid-column:span 2;padding:10px}}
+</style>
+<div class="adv" id="advanced-calculator">
+<p class="meta">Tool 1B · Advanced</p>
+<h3>Mineral income projector: decline, new wells, and breakeven</h3>
+<p class="sub">Start with the wells paying today, add wells that might be drilled later, and see a year-by-year picture for 20 years. This is a teaching model with a fixed decline curve, not a forecast.</p>
+
+<div class="grid">
+<label>Acquisition price ($) <span>(what you might pay)</span><input id="advAcq" type="number" min="0" step="1000" value="250000"></label>
+<label>Oil share of revenue (%) <span>(rest is natural gas)</span><input id="advMix" type="number" min="0" max="100" step="5" value="70"></label>
+<label>Oil price ($/barrel)<input id="advOil" type="number" min="0" step="1" value="75"></label>
+<label>Natural gas price ($/Mcf)<input id="advGas" type="number" min="0" step="0.25" value="4"></label>
+</div>
+<p class="small">Monthly amounts below are entered as if oil were $75 and gas were $4.00. Changing the mix or prices above scales every month up or down in proportion, so you can stress-test a price drop before you buy.</p>
+
+<h4>Existing wells</h4>
+<p class="small">One row per group of wells drilled around the same time. “Current $/month” is the group’s total royalty income today, before the price scaling above.</p>
+<div id="advExisting"></div>
+<button class="addbtn noprint" type="button" id="advAddExisting">+ Add existing well group</button>
+
+<h4>Possible future wells</h4>
+<p class="small">Wells that are permitted, planned, or only hoped for. They are not guaranteed to be drilled. The model assumes a new well starts at the beginning of its start year and pays for all 12 months.</p>
+<div id="advFuture"></div>
+<button class="addbtn noprint" type="button" id="advAddFuture">+ Add future wells</button>
+
+<p class="note"><strong>Decline curve used:</strong> a well’s monthly income falls 50% from year 1 to year 2, 25% into year 3, 10% into year 4, 5% a year in years 5–11, and 3% a year after that. Real wells decline faster or slower, and prices move. If a purchase only works with every future well drilled on time, it does not work.</p>
+
+<div class="stats" aria-live="polite">
+<div class="stat"><span>Peak year</span><b id="advPeak">—</b></div>
+<div class="stat"><span>20-year total</span><b id="advTotal">—</b></div>
+<div class="stat"><span>Breakeven</span><b id="advBreak">—</b></div>
+<div class="stat"><span>Price scaling</span><b id="advScale">—</b></div>
+</div>
+
+<div id="advChart" role="img" aria-label="Stacked bar chart of projected annual royalty income for 20 years, existing wells versus future wells"></div>
+<p class="legend"><span class="sw" style="background:#183447"></span>Existing wells<span class="sw" style="background:#f2c14e"></span>Future wells<span class="sw" style="background:#b3261e"></span>Average yearly income needed to recover the acquisition price over 20 years (dashed line)</p>
+
+<div class="tablewrap"><table aria-live="polite">
+<thead><tr><th>Year</th><th>Wells paying</th><th>Existing wells</th><th>Future wells</th><th>Average / month</th><th>Annual</th><th>Cumulative</th></tr></thead>
+<tbody id="advRows"></tbody></table></div>
+
+<p class="small"><strong>Education only.</strong> These projections are estimates built from numbers you enter, assumed future drilling, and the fixed decline curve above. Actual production, well performance, commodity prices, taxes, deductions, operator activity, and drilling timing can vary significantly, and future wells are not guaranteed to be drilled, completed, or placed into production. Past or current production does not guarantee future results. This calculator does not guarantee income, property value, or financial performance and is not legal, tax, accounting, or financial advice. Do your own due diligence and talk to qualified professional advisors before buying or selling any mineral or royalty property.</p>
+</div>
+<script>
+(function(){
+"use strict";
+/* Multiplier for a well's monthly income in each production year, year 1 = 1.
+   Drops: -50% into yr2, -25% yr3, -10% yr4, -5% yrs5-11, -3% after. */
+function declineMult(year){
+  var m=1;
+  for(var y=2;y<=year;y++){
+    if(y===2)m*=0.50; else if(y===3)m*=0.75; else if(y===4)m*=0.90;
+    else if(y<=11)m*=0.95; else m*=0.97;
+  }
+  return m;
+}
+/* Multiplier at a fractional age in years (age 0-1 = first production year).
+   Steps down on each well birthday, so a new well's year 2 is half its year 1. */
+function multAtAge(age){
+  return declineMult(Math.max(1,Math.floor(age)+1));
+}
+function project(inp){
+  var mix=Math.min(Math.max(inp.oilMixPct,0),100)/100;
+  var scale=mix*(inp.oilPrice/75)+(1-mix)*(inp.gasPrice/4);
+  var years=[];
+  for(var yr=1;yr<=20;yr++){
+    var existing=0,future=0,wells=0;
+    inp.existing.forEach(function(g){
+      if(g.wells>0&&g.monthly>0){
+        wells+=g.wells;
+        var ageNow=g.ageYears+g.ageMonths/12;
+        /* Step month by month so a well birthday mid-year is honored. */
+        for(var mo=0;mo<12;mo++){
+          existing+=g.monthly*scale*multAtAge(ageNow+(yr-1)+mo/12)/multAtAge(ageNow);
+        }
+      }
+    });
+    inp.future.forEach(function(g){
+      if(g.wells>0&&g.initialMonthly>0&&yr>=g.startYear){
+        wells+=g.wells;
+        future+=g.wells*g.initialMonthly*12*scale*declineMult(yr-g.startYear+1);
+      }
+    });
+    years.push({year:yr,wells:wells,existing:existing,future:future,annual:existing+future});
+  }
+  var cum=0,peak=0,breakeven=null;
+  years.forEach(function(r){
+    cum+=r.annual;r.cumulative=cum;r.avgMonthly=r.annual/12;
+    if(r.annual>peak)peak=r.annual;
+    if(breakeven===null&&inp.acquisition>0&&cum>=inp.acquisition)breakeven=r.year;
+  });
+  return {scale:scale,years:years,peak:peak,total:cum,breakeven:breakeven};
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={declineMult:declineMult,multAtAge:multAtAge,project:project};return;}
+function money(n){return "$"+Math.round(n).toLocaleString("en-US");}
+function num(el){return parseFloat(el.value)||0;}
+var exBox=document.getElementById("advExisting"), fuBox=document.getElementById("advFuture");
+function existingRow(wells,ageY,ageM,monthly){
+  var d=document.createElement("div");d.className="rowline";d.dataset.kind="existing";
+  d.innerHTML='<label>Wells<input type="number" min="0" step="1" data-f="wells" value="'+wells+'"></label>'+
+   '<label>Age (years)<input type="number" min="0" step="1" data-f="ageYears" value="'+ageY+'"></label>'+
+   '<label>Age (extra months)<input type="number" min="0" max="11" step="1" data-f="ageMonths" value="'+ageM+'"></label>'+
+   '<label>Current $/month (group total)<input type="number" min="0" step="100" data-f="monthly" value="'+monthly+'"></label>'+
+   '<button class="del noprint" type="button" aria-label="Remove this existing well group">Remove</button>';
+  exBox.appendChild(d);
+}
+function futureRow(startYear,wells,initial){
+  var d=document.createElement("div");d.className="rowline";d.dataset.kind="future";
+  d.innerHTML='<label>Starts in year (1–20)<input type="number" min="1" max="20" step="1" data-f="startYear" value="'+startYear+'"></label>'+
+   '<label>New wells<input type="number" min="0" step="1" data-f="wells" value="'+wells+'"></label>'+
+   '<label>Initial $/month per well<input type="number" min="0" step="100" data-f="initialMonthly" value="'+initial+'"></label>'+
+   '<span></span><button class="del noprint" type="button" aria-label="Remove these future wells">Remove</button>';
+  fuBox.appendChild(d);
+}
+function readRows(box){
+  return Array.prototype.map.call(box.children,function(d){
+    var o={};
+    Array.prototype.forEach.call(d.querySelectorAll("input"),function(i){o[i.dataset.f]=num(i);});
+    return o;
+  });
+}
+function render(){
+  var inp={
+    acquisition:num(document.getElementById("advAcq")),
+    oilMixPct:num(document.getElementById("advMix")),
+    oilPrice:num(document.getElementById("advOil")),
+    gasPrice:num(document.getElementById("advGas")),
+    existing:readRows(exBox),future:readRows(fuBox)
+  };
+  var r=project(inp);
+  document.getElementById("advPeak").textContent=money(r.peak);
+  document.getElementById("advTotal").textContent=money(r.total);
+  document.getElementById("advBreak").textContent=r.breakeven?("Year "+r.breakeven):"Not in 20 yrs";
+  document.getElementById("advScale").textContent="×"+r.scale.toFixed(2);
+  document.getElementById("advRows").innerHTML=r.years.map(function(y){
+    return "<tr><td>"+y.year+"</td><td>"+y.wells+"</td><td>"+money(y.existing)+"</td><td>"+money(y.future)+"</td><td>"+money(y.avgMonthly)+"</td><td><strong>"+money(y.annual)+"</strong></td><td>"+money(y.cumulative)+"</td></tr>";
+  }).join("");
+  /* Stacked-bar SVG chart, no library. */
+  var W=960,H=340,padL=70,padB=34,padT=14,iw=W-padL-16,ih=H-padB-padT;
+  var maxV=Math.max(r.peak,inp.acquisition/20,1)*1.08,bw=iw/20;
+  var s='<svg viewBox="0 0 '+W+" "+H+'" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+  [0,0.25,0.5,0.75,1].forEach(function(f){
+    var y=padT+ih*(1-f);
+    s+='<line x1="'+padL+'" y1="'+y+'" x2="'+(W-16)+'" y2="'+y+'" stroke="#e5dcc9"/><text x="'+(padL-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="12" fill="#71808e">$'+Math.round(maxV*f/1000)+'K</text>';
+  });
+  r.years.forEach(function(y,i){
+    var x=padL+i*bw+2,w=bw-4;
+    var hE=ih*y.existing/maxV,hF=ih*y.future/maxV;
+    s+='<rect x="'+x+'" y="'+(padT+ih-hE)+'" width="'+w+'" height="'+hE+'" fill="#183447"><title>Year '+y.year+" existing "+money(y.existing)+"</title></rect>";
+    s+='<rect x="'+x+'" y="'+(padT+ih-hE-hF)+'" width="'+w+'" height="'+hF+'" fill="#f2c14e"><title>Year '+y.year+" future "+money(y.future)+"</title></rect>";
+    if(y.year===1||y.year%5===0)s+='<text x="'+(x+w/2)+'" y="'+(H-12)+'" text-anchor="middle" font-size="12" fill="#71808e">Yr '+y.year+"</text>";
+  });
+  if(inp.acquisition>0){
+    var yb=padT+ih-ih*(inp.acquisition/20)/maxV;
+    s+='<line x1="'+padL+'" y1="'+yb+'" x2="'+(W-16)+'" y2="'+yb+'" stroke="#b3261e" stroke-width="2" stroke-dasharray="7 5"><title>Average yearly income to recover acquisition over 20 years: '+money(inp.acquisition/20)+"</title></line>";
+  }
+  s+="</svg>";
+  document.getElementById("advChart").innerHTML=s;
+}
+existingRow(2,1,6,9000);
+existingRow(1,4,0,2500);
+futureRow(3,2,8000);
+futureRow(5,2,8000);
+document.getElementById("advAddExisting").addEventListener("click",function(){existingRow(1,0,0,5000);render();});
+document.getElementById("advAddFuture").addEventListener("click",function(){futureRow(2,1,8000);render();});
+document.getElementById("advanced-calculator").addEventListener("input",render);
+document.getElementById("advanced-calculator").addEventListener("click",function(e){
+  if(e.target.classList.contains("del")){e.target.parentNode.remove();render();}
+});
+render();
+})();
+</script>
+
 </div></div></section>
 
 <section id="blueprint"><div class="wrap"><div class="card">
