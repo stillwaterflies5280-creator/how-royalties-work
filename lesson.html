@@ -35,7 +35,9 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,#7ec8e3 0,#06203a 320px,#04182e 100%);color:var(--ink);line-height:1.55}
 a{color:var(--gold)}
-#build-check,#quiz{scroll-margin-top:145px}
+#build-check,#quiz{scroll-margin-top:110px}
+@media(max-width:900px){#build-check,#quiz{scroll-margin-top:200px}}
+@media(max-width:400px){#build-check,#quiz{scroll-margin-top:248px}}
 header{position:sticky;top:0;z-index:50;background:rgba(6,32,58,.96);border-bottom:2px solid var(--gold);padding:10px 14px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center}
 header a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:6px 8px;border-radius:8px}
 header a.on{background:var(--gold);color:#06203a}
