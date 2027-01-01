@@ -5,9 +5,9 @@ html{scroll-padding-top:84px;}
   position:sticky;
   top:0;
   z-index:1000;
-  box-shadow:0 4px 18px rgba(4,26,46,.28);
-  background:#041a2e;
-  border-bottom:2px solid #f2a900;
+  box-shadow:0 4px 18px rgba(20,83,45,.28);
+  background:#007a3d;
+  border-bottom:3px solid #c9a227;
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
 .site-header nav{
@@ -35,22 +35,22 @@ html{scroll-padding-top:84px;}
 }
 .site-header a:hover,
 .site-header a:focus-visible{
-  background:#123a5c;
+  background:#14532d;
   color:#ffffff;
-  outline:3px solid #2fd4c4;
+  outline:3px solid #c9a227;
   outline-offset:1px;
 }
 .site-header a[aria-current="page"]{
-  background:#f2a900;
+  background:#c9a227;
   color:#111827;
 }
 .site-header a.call{
-  background:#0e766e;
+  background:#14532d;
   color:#ffffff;
 }
 .site-header a.call:hover,
 .site-header a.call:focus-visible{
-  background:#0b5f59;
+  background:#0f4023;
 }
 @media (max-width:820px){
   html{scroll-padding-top:68px;}
@@ -74,3 +74,10 @@ html{scroll-padding-top:84px;}
     text-align:center;
   }
 }
+
+/* HRW new media kit Jan 1 2027: green drop, ivory/mint/gold, light (not dark) */
+body{background:linear-gradient(180deg,#dcf2e6,#fff8ec)!important}
+article h1,article h2,.card h1,.card h2{color:#14532d!important}
+article h3,.card h3{color:#007a3d!important}
+.summary{background:#dcf2e6!important;border-left-color:#007a3d!important}
+.cta{background:#14532d!important}.cta a{color:#ffe9a8!important}
