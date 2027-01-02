@@ -22,7 +22,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 
-<meta name="theme-color" content="#06203a" />
+<meta name="theme-color" content="#008037" />
 <title>How Royalties Work: Oil, Gas &amp; Mineral Rights Explained</title>
 <meta name="description" content="Learn how oil and gas royalties work, how mineral royalties work, and how oil and gas royalty checks are calculated — mineral rights in plain English, with videos and a free toolkit." />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -595,8 +595,8 @@
 </script>
 <style>
   :root{
-    --navy:#06203a; --navy2:#0a2c4d; --ink:#f4efe4; --dim:#b9c9d9;
-    --teal:#0e9aa7; --teal-bright:#2fd4c4; --amber:#f5a623; --amber-bright:#ffc44d;
+    --navy:#262626; --navy2:#262626; --ink:#f4efe4; --dim:#b9c9d9;
+    --teal:#008037; --teal-bright:#3dbb6e; --amber:#008037; --amber-bright:#008037;
     --panel:rgba(6,28,50,.58); --panel-line:rgba(143,197,230,.22);
     --radius:20px;
   }
@@ -610,11 +610,11 @@
     overflow-x:clip;
   }
   button,a,input,select{min-height:2.25rem}
-  ::selection{background:var(--amber);color:#231400}
+  ::selection{background:var(--amber);color:#008037}
 
   /* ---------- sky / scene layers ---------- */
   #sky{position:fixed;inset:0;z-index:0;transition:background 1.2s ease;
-    background:linear-gradient(180deg,#0d3a63 0%,#0a2c4d 42%,#07233f 72%,#051a30 100%);}
+    background:linear-gradient(180deg,#0d3a63 0%,#262626 42%,#07233f 72%,#051a30 100%);}
   body[data-depth="deep"] #sky{background:linear-gradient(180deg,#07233f 0%,#051a30 45%,#03101f 100%);}
   #scene{position:fixed;inset:0;width:100%;height:100%;z-index:1;touch-action:pan-y;cursor:grab}
   #scene:active{cursor:grabbing}
@@ -641,7 +641,7 @@
     background:linear-gradient(180deg,var(--teal-bright),var(--amber));opacity:.85}
   #depthdot{position:absolute;left:50%;top:0;width:15px;height:15px;border-radius:50%;
     transform:translate(-50%,-50%);background:var(--amber-bright);
-    border:3px solid #06203a;box-shadow:0 0 0 2px var(--amber),0 0 18px rgba(245,166,35,.8)}
+    border:3px solid #262626;box-shadow:0 0 0 2px var(--amber),0 0 18px rgba(245,166,35,.8)}
   #depthread{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.72rem;font-weight:600;
     color:var(--amber-bright);letter-spacing:.04em;white-space:nowrap;min-width:4.6ch;text-align:center}
   #depthmeter .cap{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.62rem;color:var(--dim);letter-spacing:.1em}
@@ -684,7 +684,7 @@
     font-size:1rem;padding:.85rem 1.5rem;border-radius:999px;border:2px solid transparent;
     transition:transform .18s ease,background .18s ease,color .18s ease}
   .btn:hover{transform:translateY(-2px)}
-  .btn.amber{background:var(--amber);color:#231400}
+  .btn.amber{background:var(--amber);color:#008037}
   .btn.amber:hover{background:var(--amber-bright)}
   .btn.ghost{background:rgba(6,28,50,.55);color:var(--ink);border-color:rgba(185,201,217,.5)}
   .btn.ghost:hover{border-color:var(--teal-bright);color:var(--teal-bright)}
@@ -712,7 +712,7 @@
     font-weight:800;font-size:1rem;border-radius:12px;padding:.8rem .5rem;cursor:pointer;
     transition:background .18s,color .18s}
   .seg button[aria-pressed="true"]{background:var(--teal);color:#03222a}
-  .seg button.amberSeg[aria-pressed="true"]{background:var(--amber);color:#231400}
+  .seg button.amberSeg[aria-pressed="true"]{background:var(--amber);color:#008037}
   .ledger{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
   .ledger li{display:flex;justify-content:space-between;gap:1rem;padding:.7rem .95rem;
     background:rgba(7,32,56,.52);border:1px solid rgba(143,197,230,.14);border-radius:12px;
@@ -732,17 +732,17 @@
   input[type="range"]::-webkit-slider-runnable-track{height:8px;border-radius:8px;
     background:linear-gradient(90deg,var(--teal) var(--fill,50%),rgba(185,201,217,.25) var(--fill,50%))}
   input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;
-    border-radius:50%;background:var(--amber);border:3px solid #06203a;
+    border-radius:50%;background:var(--amber);border:3px solid #262626;
     box-shadow:0 0 0 2px var(--amber),0 6px 16px rgba(0,0,0,.4)}
   input[type="range"]::-moz-range-track{height:8px;border-radius:8px;background:rgba(185,201,217,.25)}
   input[type="range"]::-moz-range-progress{height:8px;border-radius:8px;background:var(--teal)}
   input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;
-    background:var(--amber);border:3px solid #06203a;box-shadow:0 0 0 2px var(--amber)}
+    background:var(--amber);border:3px solid #262626;box-shadow:0 0 0 2px var(--amber)}
   .rates{display:flex;flex-wrap:wrap;gap:.5rem}
   .rates button{appearance:none;font:inherit;font-weight:800;cursor:pointer;border-radius:12px;
     padding:.6rem .9rem;background:rgba(7,32,56,.55);color:var(--dim);
     border:1.5px solid rgba(185,201,217,.35);transition:all .15s}
-  .rates button[aria-pressed="true"]{background:var(--amber);color:#231400;border-color:var(--amber)}
+  .rates button[aria-pressed="true"]{background:var(--amber);color:#008037;border-color:var(--amber)}
   .checkface{background:linear-gradient(160deg,#fdf6e3,#f3e3bb);color:#2a1d05;border-radius:16px;
     padding:1.4rem 1.5rem;box-shadow:0 24px 50px rgba(0,0,0,.4);transform:rotate(-1.2deg)}
   .checkface .who{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.68rem;letter-spacing:.2em;
@@ -951,40 +951,40 @@
 </style>
 
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f7f3ea;color:#17202a}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f1f1ed;color:#262626}
 a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:auto;padding:0 18px}
-.top{position:sticky;top:0;z-index:1000;background:rgba(247,243,234,.94);backdrop-filter:blur(10px);border-bottom:1px solid #e5dcc9}
-.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}.logo{font-weight:900;letter-spacing:-.03em}.logo span{color:#b7791f}
-.menu{display:flex;gap:10px;overflow:auto;padding:0 0 12px}.menu a{white-space:nowrap;background:#fff;border:1px solid #e5dcc9;border-radius:999px;padding:9px 13px;font-weight:700;font-size:14px}
-.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#10202b,#183447 58%,#f7f3ea);color:white;padding:54px 0 34px}
+.top{position:sticky;top:0;z-index:1000;background:rgba(247,243,234,.94);backdrop-filter:blur(10px);border-bottom:1px solid #e0e1da}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}.logo{font-weight:900;letter-spacing:-.03em}.logo span{color:#008037}
+.menu{display:flex;gap:10px;overflow:auto;padding:0 0 12px}.menu a{white-space:nowrap;background:#fff;border:1px solid #e0e1da;border-radius:999px;padding:9px 13px;font-weight:700;font-size:14px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#262626,#262626 58%,#f1f1ed);color:white;padding:54px 0 34px}
 .hero h1{font-size:clamp(42px,8vw,82px);line-height:.95;letter-spacing:-.05em;margin:10px 0}.hero p{font-size:19px;line-height:1.5;max-width:680px;color:#e8eef2}
-.eyebrow{font-weight:900;text-transform:uppercase;letter-spacing:.14em;color:#f2c14e;font-size:12px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0}.btn{border-radius:14px;padding:15px 18px;font-weight:900;background:#f2c14e;color:#17202a}.btn.alt{background:white}.btn.ghost{background:transparent;color:white;border:1px solid #ffffff66}
+.eyebrow{font-weight:900;text-transform:uppercase;letter-spacing:.14em;color:#008037;font-size:12px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0}.btn{border-radius:14px;padding:15px 18px;font-weight:900;background:#008037;color:#262626}.btn.alt{background:white}.btn.ghost{background:transparent;color:white;border:1px solid #ffffff66}
 .pump{position:absolute;right:-30px;bottom:18px;font-size:150px;opacity:.16;transform:rotate(-4deg)}
-.card{background:white;border:1px solid #e5dcc9;border-radius:22px;padding:22px;box-shadow:0 10px 30px #0000000d}
+.card{background:white;border:1px solid #e0e1da;border-radius:22px;padding:22px;box-shadow:0 10px 30px #0000000d}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
 section{padding:34px 0}h2{font-size:34px;letter-spacing:-.04em;margin:0 0 8px}.sub{color:#5b6672;line-height:1.5;margin:0 0 20px}
 .path{font-size:34px}.pathcard h3{margin:10px 0 6px;font-size:22px}.pathcard p{color:#5b6672;line-height:1.45}
-.thumb{position:relative;height:170px;border-radius:16px;overflow:hidden;background:#183447;color:white;font-weight:900;font-size:22px}.thumb img{width:100%;height:100%;object-fit:cover;display:block}.thumb span{position:absolute;left:12px;bottom:12px;background:rgba(6,32,58,.88);padding:7px 10px;border-radius:999px;font-size:15px}.card p{color:#3f4a56;line-height:1.5}.card .sub,.sub{color:#47525e}.meta{color:#5b6672}.microlinks{margin:14px 0 0;font-size:14px;color:#47525e}.microlinks a{font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.thumb{position:relative;height:170px;border-radius:16px;overflow:hidden;background:#262626;color:white;font-weight:900;font-size:22px}.thumb img{width:100%;height:100%;object-fit:cover;display:block}.thumb span{position:absolute;left:12px;bottom:12px;background:rgba(6,32,58,.88);padding:7px 10px;border-radius:999px;font-size:15px}.card p{color:#3f4a56;line-height:1.5}.card .sub,.sub{color:#47525e}.meta{color:#5b6672}.microlinks{margin:14px 0 0;font-size:14px;color:#47525e}.microlinks a{font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .meta{color:#7a8491;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
 .split{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}@media(max-width:760px){.split{grid-template-columns:1fr}.pump{font-size:90px}}
-input,textarea{width:100%;padding:15px;border:1px solid #d8cfba;border-radius:14px;margin:8px 0;font:inherit}button{width:100%;padding:16px;border:0;border-radius:14px;background:#17202a;color:white;font-weight:900;font-size:16px}
-.footer{background:#10202b;color:#dbe6ee;padding:34px 0}.small{font-size:13px;color:#8fa3b3;line-height:1.5}
+input,textarea{width:100%;padding:15px;border:1px solid #e0e1da;border-radius:14px;margin:8px 0;font:inherit}button{width:100%;padding:16px;border:0;border-radius:14px;background:#262626;color:white;font-weight:900;font-size:16px}
+.footer{background:#262626;color:#dbe6ee;padding:34px 0}.small{font-size:13px;color:#8fa3b3;line-height:1.5}
 .badge{display:inline-block;background:#fff3d6;color:#7a4d00;border-radius:999px;padding:6px 10px;font-weight:900;font-size:12px}
 
 .hero .wrap{position:relative;z-index:1}.pump{pointer-events:none;z-index:0}section{scroll-margin-top:118px}@media(max-width:760px){.nav{padding:10px 0 8px}.menu{gap:8px;padding:0 0 10px;scrollbar-width:none}.menu::-webkit-scrollbar{display:none}.menu a{padding:8px 12px}section{scroll-margin-top:108px}}.card{display:block}input,textarea,select{font-size:16px}label{display:block;font-weight:800;margin:10px 0 4px}.status{font-weight:800;line-height:1.5}.check{display:flex;gap:10px;align-items:flex-start;font-weight:600}.check input{width:auto;margin-top:4px}
-</style></head>
+</style><link rel="stylesheet" href="/assets/explainer.css?v=2">
+</head>
 <body>
-<header class="top"><div class="wrap"><div class="nav"><div class="logo">How <span>Royalties</span> Work</div><a class="badge" href="https://howroyaltieswork.com/toolkit.html">Free Toolkit</a></div>
-<nav class="menu"><a href="#start">Start Here</a><a href="#videos">Videos</a><a href="#podcast">Podcast</a><a href="https://howroyaltieswork.com/toolkit.html">Toolkit</a><a href="#blog">Blog</a><a href="#properties">Properties</a><a href="#sell">Sell</a><a href="#referrals">Referrals</a><a href="#webinar">Webinar</a><a href="#contact">Contact</a><a href="/lesson.html">3D Lesson</a><a href="/links.html">Links</a><a href="https://hub.howroyaltieswork.com/">Team login</a></nav></div></header>
+<header class="hrwnav"><div class="bar"><a class="brandmark" href="/" aria-label="How Royalties Work home"><img src="/assets/brand/badge.svg" alt="" width="34" height="34"><span>How Royalties Work</span></a><nav class="primary" aria-label="Main"><a href="/#start">Start Here</a><a href="/#videos">Videos</a><a href="/toolkit.html">Toolkit</a><a href="/blog/">Blog</a><a href="/sell.html">Sell</a><a href="/#contact">Contact</a></nav><details class="more"><summary aria-label="Open menu"><i></i><span>Menu</span></summary><div class="panel"><a href="/#start" class="dup">Start Here</a><a href="/#videos" class="dup">Videos</a><a href="/toolkit.html" class="dup">Toolkit</a><a href="/blog/" class="dup">Blog</a><a href="/sell.html" class="dup">Sell</a><a href="/#contact" class="dup">Contact</a><a href="/podcast.html">Podcast</a><a href="/lesson.html">3D Lesson</a><a href="/properties.html">Properties</a><a href="/referrals.html">Referrals</a><a href="/#webinar">Jan 21 webinar</a><a href="/links.html">All links</a><a href="tel:+13039178278">Call Thomas</a><a href="https://hub.howroyaltieswork.com/">Team login</a></div></details></div></header>
 
 <main>
-<section class="hero"><div class="wrap"><div class="pump">⛽</div><div class="eyebrow">Oil, gas & mineral rights in plain English</div>
+<section class="hero"><div class="wrap"><div class="pump">⛽</div><img class="herolock" src="/assets/brand/hero.svg" alt="How Royalties Work"><div class="eyebrow">Oil, gas & mineral rights in plain English</div>
 <h1>How oil & gas royalties work.</h1><p>How oil and gas royalties work, in plain English: a royalty check is your decimal share of oil and gas actually sold, minus taxes and lease-allowed deductions. Got a check, inherited minerals, or got a lease offer? Start with the path that sounds like you.</p>
 <div class="cta"><a class="btn" href="https://howroyaltieswork.com/toolkit.html">Get the free toolkit</a><a class="btn alt" href="https://youtu.be/ZD546WCytAI" target="_blank" rel="noopener noreferrer">Watch Video 1</a><a class="btn ghost" href="#webinar">Jan 21 webinar</a></div>
 <p class="small">January 21, 2027 · 12:00 PM MST · John Jordan</p></div></section>
 
-<section id="start"><div class="wrap"><h2>Start here</h2><p class="sub">Pick your situation. No long scroll, no guessing.</p>
+<section id="start"><div class="wrap"><h2>Start here</h2><p class="sub">Pick your situation.</p>
 <div class="grid">
 <a class="card pathcard" href="#videos"><div class="path">🧾</div><h3>I got a royalty check</h3><p>Why it changed, deductions, decimals, and what to check first.</p></a>
 <a class="card pathcard" href="#blog"><div class="path">🗝️</div><h3>I inherited minerals</h3><p>Probate, division orders, unclaimed royalties, and first steps.</p></a>
@@ -992,7 +992,7 @@ input,textarea{width:100%;padding:15px;border:1px solid #d8cfba;border-radius:14
 <a class="card pathcard" href="#podcast"><div class="path">🎧</div><h3>I want to learn</h3><p>Short lessons, deep dives, videos, and plain-English guides.</p></a>
 </div></div></section>
 
-<section id="lesson"><div class="wrap"><h2>Scroll down to the oil</h2><p class="sub">New interactive 3D lesson: pumpjack to rock layers to horizontal well to royalty check, with a small quiz at the end.</p><p style="text-align:center"><a class="card pathcard" href="/lesson.html" style="display:inline-block;padding:16px 26px"><strong>▶ Start the 3D lesson</strong></a></p></div></section>
+<section id="lesson"><div class="wrap"><h2>Scroll down to the oil</h2><p class="sub">New interactive 3D lesson: pumpjack to rock layers to horizontal well to royalty check, with a small quiz at the end.</p><p style="text-align:center"><a class="btn" href="/lesson.html">▶ Start the 3D lesson</a></p></div></section>
 <section id="properties-sell-referrals"><div class="wrap"><h2>Properties, Sell, Referrals</h2><p class="sub">Education first. If you are ready for a real conversation, pick the door that fits. No fund terms, no return promises, no pressure.</p>
 <div class="grid">
 <a id="properties" class="card pathcard" href="https://howroyaltieswork.com/properties.html"><div class="path">🛢️</div><h3>Properties</h3><p>Want to buy mineral rights? See public-safe property teasers, use the free toolkit, then request access for details under NDA.</p><p><strong>View Properties →</strong></p></a>
@@ -1000,7 +1000,7 @@ input,textarea{width:100%;padding:15px;border:1px solid #d8cfba;border-radius:14
 <a id="referrals" class="card pathcard" href="https://howroyaltieswork.com/referrals.html"><div class="path">🤝</div><h3>Referrals</h3><p>Know a buyer, seller, heir, or confused royalty owner? Send us a referral and Thomas will follow up respectfully.</p><p><strong>Send a referral →</strong></p></a>
 </div></div></section>
 
-<section id="videos"><div class="wrap"><h2>Latest videos</h2><p class="sub">Only three on the homepage. Full library lives on YouTube and the links page.</p>
+<section id="videos"><div class="wrap"><h2>Watch a lesson</h2><p class="sub">Start with these, then find more <a href="https://www.youtube.com/@HowRoyaltiesWork" target="_blank" rel="noopener noreferrer">on YouTube</a> and on our <a href="/links.html">links page</a>.</p>
 <div class="grid">
 <a class="card" href="https://youtu.be/FY1-EStBgaY" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="https://i.ytimg.com/vi/FY1-EStBgaY/hqdefault.jpg" alt="Video 9 cover: post-production deductions, why your royalty check shrank" loading="lazy" width="480" height="360"><span>▶ Video 9</span></div><p class="meta">Deductions</p><h3>Why your check shrank</h3><p>Post-production deductions explained simply.</p></a>
 <a class="card" href="https://youtu.be/zMwBmqWZUhs" target="_blank" rel="noopener noreferrer"><div class="thumb"><img src="https://i.ytimg.com/vi/zMwBmqWZUhs/hqdefault.jpg" alt="Video 4 cover: why every oil well declines" loading="lazy" width="480" height="360"><span>▶ Video 4</span></div><p class="meta">Decline</p><h3>Why every oil well declines</h3><p>The curve behind smaller checks.</p></a>
@@ -1009,14 +1009,11 @@ input,textarea{width:100%;padding:15px;border:1px solid #d8cfba;border-radius:14
 
 <section id="podcast"><div class="wrap"><div class="split">
 <div class="card"><p class="meta">Podcast</p><h2>Short lessons. Deep dives.</h2><p class="sub">1–2 minute answers for the drive-through. 8–12 minute deep dives for the road trip.</p><a class="btn" href="https://open.spotify.com/show/58hCRdJaGfOSiKU760eFsI" target="_blank" rel="noopener noreferrer">Listen on Spotify</a> <a class="btn alt" href="https://howroyaltieswork.com/podcast.html">All episodes</a><p class="microlinks">Also on <a href="https://podcasts.apple.com/us/podcast/how-royalties-work-oil-gas-mineral-rights-explained/id6850409206" target="_blank" rel="noopener noreferrer">Apple Podcasts</a> &middot; <a href="https://music.amazon.com/podcasts/94e30614-8742-4336-bd2e-ccfe08429594" target="_blank" rel="noopener noreferrer">Amazon Music / Audible</a> &middot; <a href="https://www.iheart.com/podcast/269-how-royalties-work-oil-gas-353385059/" target="_blank" rel="noopener noreferrer">iHeart</a></p></div>
-<div class="card"><p class="meta">Latest episodes</p><h3>Short Lesson: Deductions</h3><p>Why your check shrank.</p><h3>Deep Dive: Royalty Check</h3><p>What is really under the check.</p></div>
-</div></div></section>
+<div class="card"><p class="meta">Latest episodes</p><a class="eprow" href="https://podcasters.spotify.com/pod/show/how-royalties-work/episodes/Short-Lesson-Who-Actually-Owns-the-Minerals-e3uopbm" target="_blank" rel="noopener noreferrer"><b>Who Actually Owns the Minerals?</b><span>Short Lesson · 1:19</span><em>▶ Play</em></a><a class="eprow" href="https://podcasters.spotify.com/pod/show/how-royalties-work/episodes/Short-Lesson-Why-Is-a-New-Company-Paying-My-Royalty-e3uop9o" target="_blank" rel="noopener noreferrer"><b>Why Is a New Company Paying My Royalty?</b><span>Short Lesson · 1:21</span><em>▶ Play</em></a><a class="eprow" href="https://podcasters.spotify.com/pod/show/how-royalties-work/episodes/Deep-Dive-Working-Interest-vs-Royalty-Interest-e3uoq7d" target="_blank" rel="noopener noreferrer"><b>Working Interest vs Royalty Interest</b><span>Deep Dive · 10:50</span><em>▶ Play</em></a></div></div></section>
 
-<section id="blog"><div class="wrap"><h2>Latest guides</h2><p class="sub">Three fresh articles. The blog carries the deep SEO library.</p>
+<section id="blog"><div class="wrap"><h2>Latest guides</h2><p class="sub">Our newest plain-English answers for mineral and royalty owners. The full library is on the blog.</p>
 <div class="grid">
-<a class="card" href="https://howroyaltieswork.com/blog/why-royalty-checks-lag-oil-prices.html"><p class="meta">Guide</p><h3>Why royalty checks lag oil prices</h3><p>Production today does not mean payday today.</p></a>
-<a class="card" href="https://howroyaltieswork.com/blog/division-order-decimal-interest.html"><p class="meta">Guide</p><h3>Division order decimal explained</h3><p>The tiny number that controls your check.</p></a>
-<a class="card" href="https://howroyaltieswork.com/blog/how-to-find-who-owns-mineral-rights.html"><p class="meta">Guide</p><h3>Who owns the minerals?</h3><p>Surface rights vs mineral rights, simply.</p></a>
+<a class="card" href="https://howroyaltieswork.com/blog/five-things-to-check-on-your-next-royalty-statement.html"><p class="meta">Guide</p><h3>Five lines to check on your statement</h3><p>Month, volume, price, decimal and deductions.</p></a> <a class="card" href="https://howroyaltieswork.com/blog/one-well-three-paychecks-oil-gas-ngls-royalty-statement.html"><p class="meta">Guide</p><h3>One well, three paychecks</h3><p>How oil, gas and NGLs show up on a statement.</p></a> <a class="card" href="https://howroyaltieswork.com/blog/oil-jumped-last-day-2026-royalty-check.html"><p class="meta">Guide</p><h3>Will your check notice the oil jump?</h3><p>Why one headline day rarely changes a royalty check.</p></a>
 </div></div></section>
 
 <section id="toolkit"><div class="wrap"><div class="card"><p class="meta">Free toolkit</p><h2>Mineral Buyer’s Toolkit</h2><p class="sub">Checklists, questions, and plain-English worksheets before you sign, sell, or buy.</p><a class="btn" href="https://howroyaltieswork.com/toolkit.html">Get the toolkit</a></div></div></section>
@@ -1037,7 +1034,7 @@ input,textarea{width:100%;padding:15px;border:1px solid #d8cfba;border-radius:14
 <button type="submit">Send message</button><p class="status" id="hrw-contact-status" role="status" aria-live="polite"></p></form>
 </div></div></section>
 </main>
-<footer class="footer"><div class="wrap"><strong>How Royalties Work</strong><p class="small">Oil, gas & mineral rights explained in plain English. Education only. Pumpjack art stays as background flavor, never covering content or forms.</p><p class="small"><a href="https://howroyaltieswork.com/properties.html">Properties</a> · <a href="https://howroyaltieswork.com/sell.html">Sell</a> · <a href="https://howroyaltieswork.com/referrals.html">Referrals</a> &middot; <a href="https://facebook.com/groups/2154769481810332/" target="_blank" rel="noopener noreferrer">Join Community</a></p></div></footer>
+<footer class="footer"><div class="wrap"><strong>How Royalties Work</strong><p class="small">Oil, gas & mineral rights explained in plain English. Education only.</p><p class="small"><a href="https://howroyaltieswork.com/properties.html">Properties</a> · <a href="https://howroyaltieswork.com/sell.html">Sell</a> · <a href="https://howroyaltieswork.com/referrals.html">Referrals</a> &middot; <a href="https://facebook.com/groups/2154769481810332/" target="_blank" rel="noopener noreferrer">Join Community</a></p></div></footer>
 <script>
 (function(){var f=document.getElementById('hrw-contact-form');if(!f)return;
 f.addEventListener('submit',function(e){e.preventDefault();var s=document.getElementById('hrw-contact-status');s.textContent='Sending...';

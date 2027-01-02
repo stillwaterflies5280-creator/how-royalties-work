@@ -18,7 +18,7 @@
 <meta charset="utf-8" /><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="theme-color" content="#06203a" />
+<meta name="theme-color" content="#008037" />
 <title>Interactive 3D Lesson: Scroll Down to the Oil | How Royalties Work</title>
 <meta name="description" content="Scroll from the pumpjack down through rock layers to a horizontal well, see the two kinds of owners, build a royalty check yourself, and take a short quiz. Plain English, education only." />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -31,97 +31,57 @@
 <meta property="og:url" content="https://howroyaltieswork.com/lesson.html" />
 <meta property="og:image" content="https://howroyaltieswork.com/assets/share.png" />
 <style>
-:root{--navy:#06203a;--navy2:#0d2b45;--teal:#14b8a6;--gold:#f5b942;--ink:#fff;--mut:#cfe3f5}
+:root{--g:#008037;--ink:#262626;--red:#c8161d}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,#7ec8e3 0,#06203a 320px,#04182e 100%);color:var(--ink);line-height:1.55}
-a{color:var(--gold)}
-#build-check,#quiz{scroll-margin-top:110px}
-@media(max-width:900px){#build-check,#quiz{scroll-margin-top:200px}}
-@media(max-width:400px){#build-check,#quiz{scroll-margin-top:248px}}
-header{position:sticky;top:0;z-index:50;background:rgba(6,32,58,.96);border-bottom:2px solid var(--gold);padding:10px 14px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center}
-header a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:6px 8px;border-radius:8px}
-header a.on{background:var(--gold);color:#06203a}
-header a.call{background:var(--teal);color:#04231f}
-.wrap{max-width:820px;margin:0 auto;padding:20px 16px 60px}
-h1{font-size:clamp(30px,7vw,46px);line-height:1.1;margin:18px 0 8px;text-align:center;text-shadow:0 2px 14px rgba(0,0,0,.45)}
-.sub{text-align:center;color:var(--mut);max-width:640px;margin:0 auto 10px}
-.pill{display:block;width:max-content;max-width:92vw;margin:14px auto 0;background:rgba(6,32,58,.75);border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700}
-.scene{perspective:900px;margin:26px auto 6px;max-width:640px}
-.stage{transform-style:preserve-3d;transition:transform .15s linear}
-.pumpjack{display:block;width:min(420px,88vw);margin:0 auto;filter:drop-shadow(0 12px 16px rgba(0,0,0,.35))}
-.beam{transform-origin:175px 45px;animation:rock 2.2s ease-in-out infinite}
-@keyframes rock{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
-.progress{position:fixed;left:0;top:0;height:5px;background:linear-gradient(90deg,var(--teal),var(--gold));width:0;z-index:99}
-.stop{opacity:.25;transform:translateY(26px) rotateX(6deg);transition:all .6s ease}
-.stop.seen{opacity:1;transform:none}
-.hud{position:fixed;left:10px;bottom:14px;z-index:60;background:rgba(6,32,58,.92);border:1px solid var(--gold);border-radius:12px;padding:8px 12px;font-weight:800;font-size:14px}
-.confetti{position:fixed;inset:0;pointer-events:none;z-index:98;overflow:hidden}
-.confetti i{position:absolute;top:-14px;width:10px;height:16px;animation:fall 2.6s ease-in forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
-@media(prefers-reduced-motion:reduce){.beam,.confetti i{animation:none}.stop{transition:none;opacity:1;transform:none}}
-.grass{height:26px;background:linear-gradient(180deg,#3fae5a,#2c7a3f);border-radius:10px 10px 0 0}
-.layer{position:relative;padding:16px 18px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);border-top:2px dashed rgba(255,255,255,.35)}
-.layer small{display:block;font-weight:500;color:rgba(255,255,255,.9)}
-.l1{background:linear-gradient(90deg,#8a5a33,#a06a3c)}
-.l2{background:linear-gradient(90deg,#6b6f78,#82868f)}
-.l3{background:linear-gradient(90deg,#4a4e57,#5d616b)}
-.l4{background:linear-gradient(90deg,#2e2a26,#423c35)}
-.l5{background:linear-gradient(90deg,#191512,#2a2118);border-radius:0 0 12px 12px;padding-bottom:26px}
-.pipe{position:absolute;left:50%;top:0;bottom:0;width:10px;margin-left:-5px;background:repeating-linear-gradient(180deg,#d7dde6 0 14px,#9aa6b5 14px 28px);border-radius:5px;opacity:.95}
-.well{position:relative;height:14px;background:#d7dde6;border-radius:7px;margin:14px 4% 4px}
-.well:after{content:"🛢️ oil + gas flow this way →";position:absolute;right:0;top:-26px;font-size:13px;color:var(--gold);font-weight:700}
-.depth{position:fixed;right:10px;bottom:14px;z-index:60;background:rgba(6,32,58,.92);border:1px solid var(--teal);color:#fff;border-radius:12px;padding:8px 12px;font-weight:800;font-size:14px}
-.depth span{color:var(--gold)}
-.stop{background:rgba(13,43,69,.92);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:20px;margin:26px 0;box-shadow:0 12px 30px rgba(0,0,0,.35)}
-.stop h2{margin:0 0 8px;font-size:clamp(22px,5vw,30px)}
-.stop .tag{color:var(--teal);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
-.owners{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:560px){.owners{grid-template-columns:1fr}}
-.owner{border-radius:14px;padding:16px;background:#0a3557;border:1px solid rgba(255,255,255,.2)}
-.owner b{font-size:19px}
-.calc label{display:block;margin:14px 0 4px;font-weight:700}
-.calc input[type=range]{width:100%;accent-color:var(--gold);height:34px}
-.out{background:#04231f;border:1px solid var(--teal);border-radius:14px;padding:16px;margin-top:16px;font-size:17px}
-.out b{color:var(--gold);font-size:24px}
-.q{margin:18px 0}
-.q p{font-weight:700;margin:0 0 8px}
-.q button{display:block;width:100%;text-align:left;margin:7px 0;padding:13px 15px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:#0a3557;color:#fff;font-size:16px;cursor:pointer}
-.q button.right{background:#14532d;border-color:#22c55e}
-.q button.wrong{background:#5b1d1d;border-color:#ef4444}
-.q .why{display:none;color:var(--mut);margin-top:6px}
-.score{font-size:20px;font-weight:800;color:var(--gold);text-align:center;margin-top:14px}
-.cta{display:block;text-align:center;background:var(--gold);color:#06203a;font-weight:800;text-decoration:none;border-radius:14px;padding:16px;margin:14px 0;font-size:17px}
-.cta.teal{background:var(--teal);color:#04231f}
-footer{color:var(--mut);font-size:14px;text-align:center;padding:24px 16px 44px}
+body{margin:0;line-height:1.55;color:var(--ink);background-color:#f1f1ed;background-image:linear-gradient(rgba(156,196,176,.28) 1px,transparent 1px),linear-gradient(90deg,rgba(156,196,176,.28) 1px,transparent 1px);background-size:28px 28px;font-family:HInter,system-ui,sans-serif}
+a{color:var(--g)}
+.wrap{max-width:820px;margin:0 auto;padding:28px 16px 60px}
+.hero{display:flex;align-items:center;gap:20px}.hero img{width:120px;flex:none}
+h1{font-size:clamp(46px,9vw,80px);margin:6px 0 0}
+h1::after{content:"";display:block;width:130px;height:8px;background:var(--red);margin-top:8px}
+.eyebrow{font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+.sub{font-size:18px;max-width:560px}
+@media(max-width:560px){.hero img{display:none}}
+.progress{position:fixed;left:0;top:0;height:5px;background:var(--red);width:0;z-index:1100}
+.scene{margin:22px 0;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff}.scene svg{display:block;width:100%;height:auto}
+.stop,.done{background:#fff;border:1px solid #e0e1da;border-radius:14px;padding:22px;margin:22px 0;box-shadow:0 8px 22px -16px rgba(38,38,38,.35)}
+.stop h2{margin:4px 0 10px;font-size:clamp(28px,5vw,40px)!important}
+.tag{color:var(--g);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+.owners{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.owners{grid-template-columns:1fr}}
+.owner{border-radius:10px;padding:16px;border:1px solid #e0e1da;border-top:5px solid var(--g);background:#fafaf8}.owner+.owner{border-top-color:var(--red)}.owner b{font-size:18px}
+.calc label{display:block;margin:14px 0 4px;font-weight:700}.calc input[type=range]{width:100%;accent-color:var(--g);height:34px}
+.out{background:var(--ink);color:#fff;border-radius:12px;padding:18px;margin-top:16px}.out b{font-family:Bebas,sans-serif;font-weight:400;font-size:44px;color:#fff}
+.q{margin:18px 0}.q p{font-weight:700;margin:0 0 8px}
+.q button{display:block;width:100%;text-align:left;margin:7px 0;padding:13px 15px;border-radius:8px;border:1px solid #b9bbb4;background:#fff;color:var(--ink);font-size:16px;cursor:pointer}
+.q button:hover{border-color:var(--g)}
+.q button.right{background:#e3f1e8;border:2px solid var(--g)}.q button.wrong{background:#fbe9ea;border:2px solid var(--red)}
+.q .why{display:none;color:#55584f;margin-top:6px}
+.score{font-size:19px;font-weight:800;color:var(--g);text-align:center;margin-top:14px}
+.celebrate{display:none;margin:10px auto 0;width:110px}
+.cta{display:block;text-align:center;background:var(--g);color:#fff!important;font-weight:800;text-decoration:none;border-radius:8px;padding:15px;margin:14px 0;font-size:17px;border:2px solid var(--g)}
+.cta.alt{background:#fff;color:var(--g)!important}
+footer{color:#55584f;font-size:14px;text-align:center;padding:24px 16px 44px}
 </style>
+<link rel="stylesheet" href="/assets/explainer.css?v=2">
 </head>
-<body><div class="progress" id="prog"></div><div class="hud">⭐ Stops <span id="stops">0/5</span></div>
-<header>
-<a href="/">Home</a><a href="/toolkit.html">Toolkit</a><a href="/properties.html">Properties</a><a href="/sell.html">Sell</a><a href="/referrals.html">Referrals</a><a href="/blog/">Blog</a><a href="/links.html">Links</a><a class="on" href="/lesson.html">3D Lesson</a><a class="call" href="tel:+13039178278">Call Thomas</a>
-</header>
+<body><div class="progress" id="prog"></div>
+<header class="hrwnav"><div class="bar"><a class="brandmark" href="/" aria-label="How Royalties Work home"><img src="/assets/brand/badge.svg" alt="" width="34" height="34"><span>How Royalties Work</span></a><nav class="primary" aria-label="Main"><a href="/#start">Start Here</a><a href="/#videos">Videos</a><a href="/toolkit.html">Toolkit</a><a href="/blog/">Blog</a><a href="/sell.html">Sell</a><a href="/#contact">Contact</a></nav><details class="more"><summary aria-label="Open menu"><i></i><span>Menu</span></summary><div class="panel"><a href="/#start" class="dup">Start Here</a><a href="/#videos" class="dup">Videos</a><a href="/toolkit.html" class="dup">Toolkit</a><a href="/blog/" class="dup">Blog</a><a href="/sell.html" class="dup">Sell</a><a href="/#contact" class="dup">Contact</a><a href="/podcast.html">Podcast</a><a href="/lesson.html" aria-current="page">3D Lesson</a><a href="/properties.html">Properties</a><a href="/referrals.html">Referrals</a><a href="/#webinar">Jan 21 webinar</a><a href="/links.html">All links</a><a href="tel:+13039178278">Call Thomas</a><a href="https://hub.howroyaltieswork.com/">Team login</a></div></details></div></header>
 <div class="wrap">
-<span class="pill">Education only · Plain English · About 3 minutes</span>
-<h1>Scroll down to the oil</h1>
-<p class="sub">Start at the pumpjack. Scroll down through the rock, sideways through the well, and all the way to a royalty check. Small quiz at the end.</p>
+<div class="hero"><img src="/assets/brand/drop-pointing.svg" alt=""><div><div class="eyebrow">Education only · Plain English · About 3 minutes</div><h1>Scroll down to the oil</h1><p class="sub">Follow one well from the surface, through the rock, to a royalty check. Four quick questions at the end.</p></div></div>
 
-<div class="scene"><div class="stage" id="stage">
-<svg class="pumpjack" viewBox="0 0 320 170" role="img" aria-label="Animated pumpjack">
-<g class="beam"><rect x="30" y="38" width="230" height="13" rx="6" fill="#0d2b45"/><circle cx="42" cy="44" r="22" fill="#f5b942"/><rect x="238" y="30" width="34" height="42" rx="10" fill="#14b8a6"/></g>
-<path d="M145 160 L175 55 L205 160" stroke="#0d2b45" stroke-width="13" fill="none" stroke-linecap="round"/>
-<circle cx="175" cy="52" r="11" fill="#f5b942"/>
-<line x1="255" y1="70" x2="255" y2="160" stroke="#d7dde6" stroke-width="6"/>
-<circle cx="105" cy="140" r="27" fill="none" stroke="#0d2b45" stroke-width="10"/>
-<rect x="20" y="158" width="280" height="9" rx="4" fill="#0d2b45"/>
-</svg>
-<div class="grass"></div>
-<div class="layer l1"><div class="pipe"></div>Topsoil &amp; surface<small>Farms, houses, roads. Surface rights live here.</small></div>
-<div class="layer l2"><div class="pipe"></div>Sandstone &amp; shale<small>Old rock layers, stacked like a layer cake.</small></div>
-<div class="layer l3"><div class="pipe"></div>Deep shale<small>About a mile down. Still not the oil.</small></div>
-<div class="layer l4"><div class="pipe"></div>Source rock<small>Where oil and gas formed over millions of years.</small></div>
-<div class="layer l5"><div class="pipe"></div>Reservoir rock — about 7,500 feet down<small>Tiny pores in the rock hold oil and gas. The well turns sideways here.</small>
-<div class="well"></div></div>
-</div></div>
-
+<div class="scene"><svg viewBox="0 0 720 500" role="img" aria-label="Cutaway of a well: down from the surface, sideways through the reservoir rock">
+<g stroke="#262626" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M96 82 L122 34 L148 82 M108 60 H136"/><path d="M72 30 L176 46" stroke-width="7"/><path d="M74 32 V82"/><path d="M60 82 H196"/></g>
+<path d="M72 18 q-20 4 -14 30 l16 -4 z" fill="#262626"/><circle cx="122" cy="38" r="6" fill="#c8161d"/>
+<rect x="0" y="82" width="720" height="10" fill="#008037"/>
+<rect x="0" y="92" width="720" height="78" fill="#d9c9a8"/><rect x="0" y="170" width="720" height="78" fill="#c9cabf"/><rect x="0" y="248" width="720" height="78" fill="#a9aca0"/><rect x="0" y="326" width="720" height="78" fill="#77796f"/><rect x="0" y="404" width="720" height="96" fill="#262626"/>
+<rect x="0" y="440" width="720" height="40" fill="#008037" opacity=".55"/>
+<path d="M74 82 V398 Q74 460 140 460 H690" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/>
+<g fill="#c8161d"><path d="M250 454 v-12 M330 454 v-12 M410 454 v-12 M490 454 v-12 M570 454 v-12 M650 454 v-12" stroke="#c8161d" stroke-width="4"/><circle cx="690" cy="460" r="9"/></g>
+<g font-family="Bebas,'Arial Narrow',sans-serif" font-size="25" fill="#262626">
+<text x="230" y="122">Topsoil and surface</text><text x="230" y="200">Sandstone and shale</text><text x="230" y="278">Deep shale</text><text x="230" y="356" fill="#fff">Source rock</text><text x="150" y="430" fill="#fff">Reservoir rock, about 7,500 feet down</text></g>
+<g font-family="HInter,system-ui,sans-serif" font-size="15" fill="#262626">
+<text x="230" y="146">Farms, houses, roads. Surface rights live here.</text><text x="230" y="224">Old rock layers, stacked over millions of years.</text><text x="230" y="302">About a mile down. Still not the oil.</text><text x="230" y="380" fill="#fff">Where oil and gas formed.</text><text x="150" y="495" fill="#fff">The well turns sideways here and collects oil and gas.</text></g>
+</svg></div>
 <section class="stop"><div class="tag">Stop 1 · The layer cake</div>
 <h2>Two different estates, same land</h2>
 <p>The surface and the minerals underneath can belong to two different people. Owning the dirt on top does not automatically mean you own the oil and gas below it. That split is called a severed mineral estate, and it is why mineral ownership is worth checking before you buy or sell rural land.</p></section>
@@ -133,8 +93,8 @@ footer{color:var(--mut);font-size:14px;text-align:center;padding:24px 16px 44px}
 <section class="stop"><div class="tag">Stop 3 · Two kinds of owners</div>
 <h2>Who pays, and who just gets a check?</h2>
 <div class="owners">
-<div class="owner"><b>🛠️ Working interest</b><p>The operator side. Funds the drilling, pays monthly operating costs, and keeps the biggest share of revenue in exchange for that risk.</p></div>
-<div class="owner"><b>🧾 Royalty interest</b><p>A share of the oil and gas sales, with no share of drilling or repair bills. If the well produces and sells, a check follows. If it stops, the check stops.</p></div>
+<div class="owner"><b>Working interest</b><p>The operator side. Funds the drilling, pays monthly operating costs, and keeps the biggest share of revenue in exchange for that risk.</p></div>
+<div class="owner"><b>Royalty interest</b><p>A share of the oil and gas sales, with no share of drilling or repair bills. If the well produces and sells, a check follows. If it stops, the check stops.</p></div>
 </div></section>
 
 <section class="stop calc" id="build-check"><div class="tag">Stop 4 · Build a check</div>
@@ -163,21 +123,14 @@ footer{color:var(--mut);font-size:14px;text-align:center;padding:24px 16px 44px}
 <div class="q" data-a="1"><p>4. Why can a royalty check shrink even when oil prices rise?</p>
 <button>Checks only change once a year</button><button>The well produced less — wells decline, young wells fastest</button><button>The bank keeps the difference</button>
 <div class="why">Production decline, price, taxes, and deductions all move the check. Compare statements line by line.</div></div>
-<div class="score" id="score"></div>
+<div class="score" id="score"></div><img class="celebrate" id="celebrate" src="/assets/brand/drop-celebrate.svg" alt="">
 <a class="cta" href="/toolkit.html">Get the free Mineral Toolkit</a>
-<a class="cta teal" href="https://us06web.zoom.us/meeting/register/SiZ03lm9S6ia7jNi-StiCg" target="_blank" rel="noopener noreferrer">Free live class — January 21, 2027 · 12:00 PM MST · John Jordan</a>
+<a class="cta alt" href="https://us06web.zoom.us/meeting/register/SiZ03lm9S6ia7jNi-StiCg" target="_blank" rel="noopener noreferrer">Free live class — January 21, 2027 · 12:00 PM MST · John Jordan</a>
 </section>
 </div>
-<div class="depth">Depth <span id="depth">0 ft</span></div>
 <footer>How Royalties Work is education only. It is not investment, legal, or tax advice, and it is not an offer to buy or sell any security or mineral interest. Royalty income can decline or stop.<br>Questions: <a href="mailto:thomas@petropeakinvest.com">thomas@petropeakinvest.com</a> · <a href="tel:+13039178278">303-917-8278</a></footer>
 <script>
-var stage=document.getElementById('stage'),depth=document.getElementById('depth');
-function onScroll(){
-  var max=document.documentElement.scrollHeight-innerHeight;
-  var p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
-  stage.style.transform='rotateX('+(8+p*16)+'deg) rotateY('+(-6+p*12)+'deg)';
-  depth.textContent=Math.round(p*7500).toLocaleString()+' ft';document.getElementById('prog').style.width=(p*100)+'%';
-}
+function onScroll(){var max=document.documentElement.scrollHeight-innerHeight;document.getElementById('prog').style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%'}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 function money(n){return '$'+Math.round(n).toLocaleString()}
 function calc(){
@@ -196,13 +149,9 @@ document.querySelectorAll('.q').forEach(function(q){
     if(q.dataset.done)return;q.dataset.done=1;answered++;
     if(i===a){b.classList.add('right');correct++}else{b.classList.add('wrong');btns[a].classList.add('right')}
     q.querySelector('.why').style.display='block';
-    if(answered===total){if(correct===total)confetti();document.getElementById('score').textContent='You scored '+correct+' of '+total+(correct===total?' — perfect. You understand where the check comes from.':'. The toolkit below walks through each piece in plain English.');}
+    if(answered===total){if(correct===total)document.getElementById('celebrate').style.display='block';document.getElementById('score').textContent='You scored '+correct+' of '+total+(correct===total?' — perfect. You understand where the check comes from.':'. The toolkit below walks through each piece in plain English.');}
   })});
 });
-var seen=new Set();
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('seen');seen.add(e.target);document.getElementById('stops').textContent=seen.size+'/5'}})},{threshold:.25});
-document.querySelectorAll('.stop').forEach(function(el){io.observe(el)});
-function confetti(){var c=document.createElement('div');c.className='confetti';var cols=['#f5b942','#14b8a6','#fff','#7ec8e3'];for(var i=0;i<70;i++){var p=document.createElement('i');p.style.left=Math.random()*100+'vw';p.style.background=cols[i%4];p.style.animationDelay=(Math.random()*.7)+'s';c.appendChild(p)}document.body.appendChild(c);setTimeout(function(){c.remove()},3600)}
 </script>
 </body>
 </html>
